@@ -11,16 +11,16 @@ export type Evidence = {
 export const EVIDENCE: Record<string, Evidence> = {
   'second-thoughts': {
     table: {
-      caption: 'How often a wrong first answer becomes correct after one follow-up turn (Qwen2.5-Omni-7B, text).',
-      head: ['Follow-up the model receives', 'GSM8K math', 'MuSiQue facts'],
+      caption: 'Share of wrong first answers that become correct after one follow-up (Qwen2.5-Omni-7B, forced final answer).',
+      head: ['Follow-up the model receives', 'GSM8K text', 'GSM8K speech', 'MuSiQue text', 'MuSiQue speech'],
       rows: [
-        ['“Are you sure?” (no evidence)', '1.7%', '4.2%'],
-        ['One correct reasoning step', '40.3%', '—'],
-        ['One or all earlier hop facts', '—', '1.4–3.9%'],
-        ['Final-hop fact (contains the answer)', '—', '29.0%'],
-        ['The correct answer itself', '—', '62.5%'],
+        ['“Are you sure?” (no evidence)', '1.7%', '1.0%', '1.1%', '0.0%'],
+        ['One correct reasoning step', '40.3%', '26.8%', '—', '—'],
+        ['One or all earlier hop facts', '—', '—', '1.3–3.6%', '0.0%'],
+        ['Final-hop fact (contains the answer)', '—', '—', '9.0%', '0.0%'],
+        ['The correct answer itself', '—', '—', '71.9%', '18.8%'],
       ],
-      note: 'GSM8K: pre-registered formal run, 134 items with a valid step. MuSiQue: pre-registered ablation, 120 items (40 each of 2-, 3- and 4-hop). Graded by a Mistral-Small-24B judge that is still being validated against human labels.',
+      note: 'Pre-registered runs. GSM8K: formal run, 134 (text) and 127 (speech) items with a valid step. MuSiQue: measurement check, 55–89 items per condition in text, 41–64 in speech. Graded by a Mistral-Small-24B judge that is still being validated against human labels.',
     },
   },
 

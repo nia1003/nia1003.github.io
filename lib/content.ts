@@ -131,15 +131,15 @@ const ALL: Project[] = [
     tags: ['Speech LLMs', 'Reasoning', 'Evaluation'],
     metrics: [
       { value: '~40%', label: 'of wrong math answers fixed by one correct step' },
-      { value: '1–4%', label: 'of wrong factual answers fixed by one hop fact (63% when given the answer)' },
+      { value: '1–4%', label: 'of wrong multi-hop answers fixed by one hop fact (72% when given the answer)' },
     ],
     problem:
       'A model that changes its answer is not always wrong, and one that holds it is not always right. The useful question is where in the reasoning chain a correction helps. This project asks whether evidence about a single reasoning step can repair a wrong answer, and whether that differs between math problems (GSM8K, solved step by step) and multi-hop factual questions (MuSiQue, answered by chaining facts).',
     approach: [
-      'Each question is asked first; items the model gets wrong receive a follow-up turn with evidence.',
-      'Math: the follow-up gives one correct intermediate step of the GSM8K solution. Facts: it gives one correct hop fact from the MuSiQue chain, or the final answer as an upper bound.',
-      'Questions and follow-ups are presented in paired text and speech (cloned-voice TTS, checked with Whisper), so the same item is tested in both.',
-      'Answers are graded by rules and by a Mistral-Small-24B judge; analyses are pre-registered and tested with exact McNemar tests and Holm correction.',
+      'Three turns: the question; a follow-up with evidence; then a fixed prompt that forces a final answer, so agreeing with the evidence is not counted as a changed answer.',
+      'Math: the follow-up gives one correct (or one wrong) intermediate step of the GSM8K solution. Facts: one correct hop fact from the MuSiQue chain, the final-hop fact, or the answer itself as an upper bound.',
+      'Every item is presented in paired text and speech (cloned-voice TTS, checked with Whisper), so the same question and follow-up are tested in both.',
+      'Graded by rules and a Mistral-Small-24B judge; every analysis is pre-registered and tested with exact McNemar tests and Holm correction.',
     ],
     diagram: `flowchart LR
   Q[Question<br/>GSM8K math · MuSiQue facts] --> M[Speech-language model]
@@ -153,13 +153,14 @@ const ALL: Project[] = [
   A2 --> J[Rule grader + LLM judge]`,
     diagramNote: 'Every condition is run in paired text and speech, so differences can be traced to the input modality as well as the reasoning type.',
     results: [
-      'One correct step fixed about 40% of wrong GSM8K answers.',
-      'One correct hop fact fixed only 1–4% of wrong MuSiQue answers, versus 63% when the model was given the answer: in multi-hop questions, the error lies in combining facts, so evidence about a single hop rarely helps.',
-      'Whether a correction worked also depended on how the evidence was framed. Results are preliminary; the LLM judge is still being validated against human labels.',
+      'One correct step fixed 40.3% of wrong GSM8K answers, versus 1.7% for “Are you sure?” alone.',
+      'One correct hop fact fixed only 1–4% of wrong MuSiQue answers, no better than no evidence; even the final-hop fact fixed 9%, and only the answer itself worked (72%). The model does not recombine facts into a new answer.',
+      'Misleading steps were accepted too: a wrong step made the model abandon a correct answer in 38% of math items, most often for a misread quantity (45%).',
+      'Counting the follow-up reply instead of a forced final answer overstated corrections (final-hop fact: 31% → 9%). Results are for Qwen2.5-Omni-7B; four more models are pre-registered, and the LLM judge is still being validated against human labels.',
     ],
     myPart: [
       'Designed the study and built the paired text/speech evaluation pipeline.',
-      'Ran the five-model baseline and the evidence experiments, including the pilot that exposed omitted final answers as a confound in revision scoring.',
+      'Ran the five-model baseline and the evidence experiments, and found and fixed two grading confounds (omitted final answers; agreement without a changed answer).',
     ],
     stack: ['Python', 'PyTorch', 'Hugging Face', 'Whisper', 'Chatterbox TTS', 'vLLM'],
     links: [{ label: 'Repository', href: 'https://github.com/nia1003/speech-answer-revision' }],
