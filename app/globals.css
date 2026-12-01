@@ -455,7 +455,7 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
 .club-did li { margin-bottom: 0.45rem; }
 .club-cert { display: flex; align-items: center; gap: 1rem; }
 .club-link { font-weight: 600; color: inherit; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 3px; }
-.club-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.club-links { display: flex; gap: 1.4rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
 .club { grid-template-columns: minmax(0, 1fr) auto; }
 @media (max-width: 860px) { .club { grid-template-columns: 1fr; } }
 body { overflow-x: clip; }
@@ -562,4 +562,37 @@ a.side-photo:hover img { transform: scale(1.04); }
 }
 @media (max-width: 760px) {
   .ev-cell.half .ev-fig figcaption { text-align: left; margin-left: 0; }
+}
+
+/* certificates sit in the text column as a flat credential card; photos stay clean */
+.cred { all: unset; box-sizing: border-box; cursor: zoom-in; display: inline-flex; align-items: center; gap: 14px; max-width: 100%; margin-top: 0.4rem; padding: 10px 18px 10px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.cred img { height: 64px; width: auto; max-width: 92px; flex: 0 0 auto; object-fit: contain; border-radius: 4px; border: 1px solid var(--line); background: #fff; box-shadow: 0 2px 6px rgba(25,30,70,.10); }
+.cred-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.cred-title { font-weight: 600; font-size: 0.92rem; color: var(--text); }
+.cred-sub { font-size: 0.8rem; color: var(--muted); }
+.cred-view { margin-left: auto; padding-left: 0.6rem; font-size: 0.82rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.cred:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
+.cred:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.side-card.wide { width: auto; padding: 0; }
+.side-card.wide .side-photo { height: 250px; width: auto; aspect-ratio: 1114 / 627; }
+.side-pair { gap: 10px; }
+.side-card.atcc { width: auto; }
+.side-card.atcc .side-photo { height: 250px; width: auto; }
+.team-wrap { padding: 0; }
+.side-photo.team { height: 250px; }
+@media (max-width: 1100px) and (min-width: 861px) {
+  .side-card.wide .side-photo, .side-card.atcc .side-photo, .side-photo.team { height: 200px; }
+}
+@media (max-width: 860px) {
+  .side-card.wide { width: 100%; padding: 0; }
+  .side-card.wide .side-photo { height: auto; width: 100%; }
+  .side-pair { padding: 0; gap: 8px; }
+  .side-card.atcc .side-photo, .side-photo.team { height: auto; width: 100%; }
+  .club-text .cred { margin-bottom: 0.2rem; }
+}
+@media (max-width: 480px) {
+  .cred { display: flex; width: 100%; }
+  .cred img { height: 54px; }
+  .cred-view { display: none; }
 }
