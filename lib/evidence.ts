@@ -397,15 +397,10 @@ export const EVIDENCE: Record<string, Evidence> = {
     results: [
       {
         kind: 'deck',
-        title: 'The chatbot answering patient questions',
-        caption: 'Test cases from the report: patients’ questions after breast-cancer surgery and during chemotherapy, answered by TAIDE from the retrieved leaflet passages (Streamlit interface).',
+        title: 'The chatbot answering a patient question',
+        caption: 'One of the test cases from the report, answered by TAIDE from the retrieved leaflet passages (Streamlit interface). The other cases asked about breast hardness after surgery, diet after surgery, and diarrhoea, poor appetite and tiredness during chemotherapy.',
         slides: [
           { src: '/evidence/taide-qa-1.jpg', caption: 'The surgical drain is blocked and the insertion site is red: what should I do?' },
-          { src: '/evidence/taide-qa-2.jpg', caption: 'After surgery my breast feels hard and tight: what should I do?' },
-          { src: '/evidence/taide-qa-3.jpg', caption: 'After breast-cancer surgery, can I eat sesame-oil chicken, mutton stew or ginger duck?' },
-          { src: '/evidence/taide-qa-4.jpg', caption: 'How should I handle diarrhoea after chemotherapy?' },
-          { src: '/evidence/taide-qa-5.jpg', caption: 'How do I deal with poor appetite during chemotherapy?' },
-          { src: '/evidence/taide-qa-6.jpg', caption: 'I feel very tired after chemotherapy: what should I do?' },
         ],
       },
       {
@@ -607,8 +602,7 @@ export const EVIDENCE: Record<string, Evidence> = {
         title: 'Partner clinic: Kangde Clinic, Hsinchu',
         caption: 'A family-medicine clinic that offers health screening and report consultations; the team worked with it to learn which questions patients actually ask about their reports.',
         slides: [
-          { src: '/evidence/clin-kangde-1.jpg', caption: 'Kangde Clinic (康德診所), a family clinic in Hsinchu that offers screening-report follow-up consultations.' },
-          { src: '/evidence/clin-kangde-2.jpg', caption: 'The clinic front, listing its screening and follow-up services.' },
+          { src: '/evidence/clin-kangde-1.jpg', caption: 'Kangde Clinic (康德診所), a family clinic in Hsinchu; its front lists the screening and follow-up services it offers.' },
           { src: '/evidence/clin-kangde-app.jpg', caption: 'The clinic’s own patient app.' },
         ],
       },
@@ -665,9 +659,7 @@ export const EVIDENCE: Record<string, Evidence> = {
         caption: 'The ClinAI poster at the NTU Creativity and Entrepreneurship Program D-Day, with visitors’ sticky-note feedback, and the team.',
         slides: [
           { src: '/evidence/clin-dday-1.jpg', caption: 'The ClinAI poster at D-Day (spring 2024), with sticky notes from visitors: “Better than ChatGPT”, “health-report analysis”, “LINE AI bot”, “personalized advice”.' },
-          { src: '/evidence/clin-dday-me-1.jpg', caption: 'With the poster at the exhibition.' },
-          { src: '/evidence/clin-dday-me-2.jpg', caption: 'Presenting ClinAI to visitors.' },
-          { src: '/evidence/clin-dday-2.jpg', caption: 'The exhibition floor.' },
+          { src: '/evidence/clin-dday-me-1.jpg', caption: 'Presenting ClinAI with the poster at the exhibition.' },
           { src: '/evidence/clin-team.jpg', caption: 'The ClinAI team.' },
         ],
       },
