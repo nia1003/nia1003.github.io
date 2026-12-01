@@ -29,5 +29,7 @@ export default function Mermaid({ code }: { code: string }) {
 
   if (err) return <pre className="diagram-fallback">{code}</pre>
   if (!svg) return <div className="diagram-loading">Drawing diagram…</div>
-  return <div className="diagram" dangerouslySetInnerHTML={{ __html: svg }} />
+  const vb = svg.match(/viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+) ([\d.]+)"/)
+  const style = vb ? ({ '--nat-w': `${Math.round(+vb[1])}px` } as React.CSSProperties) : undefined
+  return <div className="diagram" style={style} dangerouslySetInnerHTML={{ __html: svg }} />
 }

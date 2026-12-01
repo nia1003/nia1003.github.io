@@ -542,3 +542,24 @@ a.side-photo:hover img { transform: scale(1.04); }
   .bleed-row figure { height: min(460px, calc((100vw - 48px) * 1.25)); border-radius: 12px; }
   .bleed-row.scroll figure { height: calc((100vw - 48px) * 0.5625); }
 }
+
+/* phones: diagrams keep a readable size and scroll sideways */
+@media (max-width: 760px) {
+  .diagram-box { padding: 0.8rem; -webkit-overflow-scrolling: touch; }
+  .diagram { width: max-content; min-width: 100%; }
+  .diagram svg { max-width: none !important; max-height: none; width: calc(var(--nat-w, 300px) * 0.8) !important; }
+}
+@media (max-width: 760px) {
+  .strip-slide { min-width: min(240px, 70vw); }
+  .strip-slide img { margin: 0 auto; }
+  .deck-track { gap: 14px; }
+}
+@media (max-width: 760px) {
+  .side-arrow { bottom: 12px; padding: 0.3rem; opacity: .8; }
+  .side-arrow.left { left: 8px; } .side-arrow.right { right: 8px; }
+  .side-arrow .arrow { font-size: 1.3rem; width: 1.1rem; }
+  .detail { padding-bottom: 3.5rem; }
+}
+@media (max-width: 760px) {
+  .ev-cell.half .ev-fig figcaption { text-align: left; margin-left: 0; }
+}
