@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         <div className="detail-head">
           <div>
-            <div className="eyebrow">{p.org}</div>
+            <div className="eyebrow"><span className={`kind-tag inline ${p.kind}`}>{p.kind === 'research' ? 'Research' : 'Project'}</span>{p.org}</div>
             <h1 className="detail-title">{p.name}{p.zh && <span className="detail-zh">{p.zh}</span>}</h1>
             <p className="detail-tagline">{p.tagline}</p>
             <div className="detail-facts">

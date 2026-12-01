@@ -68,7 +68,10 @@ export default function ProjectSlider({ projects }: { projects: Project[] }) {
               <span>{p.period}</span>
             </div>
             <Link href={`/projects/${p.slug}/`} className="slide-card" draggable={false}>
-              <Cover p={p} className="slide-cover" />
+              <div className="slide-cover-wrap">
+                <Cover p={p} className="slide-cover" />
+                <span className={`kind-tag ${p.kind}`}>{p.kind === 'research' ? 'Research' : 'Project'}</span>
+              </div>
               <div className="slide-body">
                 <div className="slide-org">{p.org.split(' · ')[0]}</div>
                 <div className="slide-title">{p.name}{p.zh && <span className="card-zh"> {p.zh}</span>}</div>

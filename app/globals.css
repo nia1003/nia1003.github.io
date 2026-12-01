@@ -430,3 +430,10 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
 /* Chinese name above the English name, with ㄋㄧㄚ beside it */
 .hero-zh { font-family: "Songti TC", "Noto Serif TC", "PMingLiU", "Songti SC", serif; font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: 0.18em; color: var(--text); margin: 0.6rem 0 0.2rem; display: flex; align-items: baseline; gap: 0.7rem; }
 .hero-bpmf { font-size: 0.5em; letter-spacing: 0.12em; color: var(--accent); padding: 0.1em 0.5em; border: 1px solid var(--line); border-radius: 999px; background: var(--pink-soft); }
+
+/* Research / Project tag */
+.slide-cover-wrap { position: relative; }
+.kind-tag { position: absolute; top: 12px; left: 12px; z-index: 2; font-family: var(--font-sans), system-ui, sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; padding: 0.32rem 0.8rem; border-radius: 999px; backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgba(20,24,60,.15); }
+.kind-tag.research { background: rgba(43, 67, 141, .92); color: #fff; }
+.kind-tag.project { background: rgba(255, 255, 255, .92); color: #2b438d; border: 1px solid rgba(43,67,141,.25); }
+.kind-tag.inline { position: static; display: inline-block; margin-right: 0.7rem; font-size: 0.76rem; padding: 0.22rem 0.7rem; box-shadow: none; vertical-align: middle; letter-spacing: 0.06em; }

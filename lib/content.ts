@@ -2,6 +2,7 @@ export type Metric = { value: string; label: string }
 
 export type Project = {
   slug: string
+  kind: 'research' | 'project'
   start: string
   tone: [string, string]
   question: string
@@ -47,6 +48,7 @@ export const PROFILE = {
 const ALL: Project[] = [
   {
     slug: 'breeze-function-calling',
+    kind: 'research',
     start: '2024-05-01',
     tone: ['#d8c6ff', '#5a73c6'],
     question: 'Function-calling benchmarks existed only in English, so tool use in Traditional Chinese could not be measured.',
@@ -86,6 +88,7 @@ const ALL: Project[] = [
   },
   {
     slug: 'clinai',
+    kind: 'project',
     start: '2023-09-01',
     tone: ['#fbf2ff', '#ffbcf9'],
     question: 'Health-screening reports are full of numbers that patients cannot interpret on their own.',
@@ -121,6 +124,7 @@ const ALL: Project[] = [
   },
   {
     slug: 'second-thoughts',
+    kind: 'research',
     start: '2026-02-02',
     tone: ['#c9e4ff', '#2b438d'],
     question: 'Can one correct reasoning step fix a wrong answer, and do math and multi-hop factual questions differ?',
@@ -171,6 +175,7 @@ const ALL: Project[] = [
   },
   {
     slug: 'cascadeguard',
+    kind: 'research',
     start: '2026-02-01',
     tone: ['#5a73c6', '#1d2a5e'],
     question: 'How can several deepfake detectors meet an error limit without running all of them on every video?',
@@ -218,6 +223,7 @@ const ALL: Project[] = [
   },
   {
     slug: 'expertpilot',
+    kind: 'research',
     start: '2025-07-01',
     tone: ['#f3d6ff', '#c9e4ff'],
     question: 'Early routing mistakes propagate through a chain of experts. Can a router learn to avoid them?',
@@ -265,6 +271,7 @@ const ALL: Project[] = [
   },
   {
     slug: 'taide-case-manager',
+    kind: 'research',
     start: '2024-07-01',
     tone: ['#7f9be6', '#2b438d'],
     question: 'Case managers need oncology answers they can trace back to the hospital’s own leaflets.',
@@ -313,6 +320,7 @@ const ALL: Project[] = [
   },
   {
     slug: 'ipb',
+    kind: 'project',
     start: '2024-01-01',
     tone: ['#ffbcf9', '#d8c6ff'],
     question: 'Older adults on several prescriptions miss doses, and caregivers cannot tell when.',
@@ -362,6 +370,7 @@ const ALL: Project[] = [
   },
   {
     slug: 'foco',
+    kind: 'project',
     start: '2026-02-01',
     tone: ['#474d66', '#1b1d2a'],
     question: 'Focus timers count minutes, but not why focus broke. Can an app measure that and turn it into advice people use?',
