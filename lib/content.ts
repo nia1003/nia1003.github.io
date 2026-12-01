@@ -521,7 +521,7 @@ export const EXPERIENCE: Role[] = [
   },
 ]
 
-export type Award = { what: string; when: string; certs?: { thumb: string; full: string; caption: string }[] }
+export type Award = { what: string; when: string; wide?: boolean; certs?: { thumb: string; full: string; caption: string }[] }
 
 export const AWARDS: Award[] = [
   { what: 'Second Place, NTUE Entrepreneurship Competition (ClinAI)', when: 'May 2024' },
@@ -533,9 +533,22 @@ export const AWARDS: Award[] = [
       { thumb: '/evidence/cert-c101-pop-sm.jpg', full: '/evidence/ipb-cert-popularity.jpg', caption: 'Coding101 2024: Popularity Award certificate, 16 March 2024.' },
     ],
   },
-  { what: 'Silver Medal, ATONA Case Competition, Taipei City Government', when: 'Mar 2024' },
-  { what: 'Third Place, Smart Healthcare, Tunghai University Sustainable Creation Hackathon', when: 'Dec 2023' },
-  { what: 'Academic Award (Top 5%), National Taiwan University', when: 'Fall 2023' },
+  {
+    what: 'Silver Medal, ATONA Case Competition, Taipei City Government',
+    when: 'Mar 2024',
+    certs: [{ thumb: '/evidence/cert-atcc-silver-sm.jpg', full: '/evidence/cert-atcc-silver.jpg', caption: '2023 ATCC (ATONA) Case Competition, Taipei City Government track: Second Place, team Sparkool.' }],
+  },
+  {
+    what: 'Third Place, Smart Healthcare, Tunghai University Sustainable Creation Hackathon',
+    when: 'Dec 2023',
+    wide: true,
+    certs: [{ thumb: '/evidence/cert-tunghai-third-sm.jpg', full: '/evidence/cert-tunghai-third.jpg', caption: 'Sustainable Creation Hackathon, Tunghai University: Third Place prize (NT$10,000).' }],
+  },
+  {
+    what: 'Academic Award (Top 5%), National Taiwan University',
+    when: 'Fall 2023',
+    certs: [{ thumb: '/evidence/cert-deans-list-sm.jpg', full: '/evidence/cert-deans-list.jpg', caption: 'National Taiwan University Dean’s List Award, first semester 2023–2024 (student ID blurred).' }],
+  },
 ]
 
 export const SKILLS: [string, string][] = [

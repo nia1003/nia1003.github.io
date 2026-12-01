@@ -76,7 +76,7 @@ export default function Home() {
               <li key={a.what}>
                 <span className="aw-text">{a.what}</span>
                 <span className="muted mono aw-when">{a.when}</span>
-                <span className="aw-cert">{a.certs && <ThumbViewer kind="cert" items={a.certs} />}</span>
+                <span className="aw-cert">{a.certs && <ThumbViewer kind="cert" wide={a.wide} items={a.certs} />}</span>
               </li>
             ))}
           </ul>

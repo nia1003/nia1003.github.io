@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 type Item = { thumb: string; full: string; caption: string }
 
 // Small 3D-looking thumbnails (certificates, paper first pages) that open a floating viewer.
-export default function ThumbViewer({ items, kind }: { items: Item[]; kind: 'cert' | 'paper' }) {
+export default function ThumbViewer({ items, kind, wide }: { items: Item[]; kind: 'cert' | 'paper'; wide?: boolean }) {
   const [open, setOpen] = useState<number | null>(null)
   const n = items.length
   const go = useCallback((d: number) => setOpen(i => (i === null ? i : (i + d + n) % n)), [n])
@@ -24,7 +24,7 @@ export default function ThumbViewer({ items, kind }: { items: Item[]; kind: 'cer
   const s = open === null ? null : items[open]
   return (
     <>
-      <button type="button" className={`thumbs ${kind} n${Math.min(n, 3)}`} onClick={() => setOpen(0)} aria-label={kind === 'cert' ? 'View certificate' : 'View first page'}>
+      <button type="button" className={`thumbs ${kind}${wide ? ' wide' : ''} n${Math.min(n, 3)}`} onClick={() => setOpen(0)} aria-label={kind === 'cert' ? 'View certificate' : 'View first page'}>
         {items.map((it, i) => <img key={it.thumb} src={it.thumb} alt="" loading="lazy" style={{ ['--i' as string]: i }} />)}
       </button>
       {s && (

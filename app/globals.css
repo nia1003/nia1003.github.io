@@ -438,3 +438,4 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
 .kind-tag.research { background: rgba(43, 67, 141, .92); color: #fff; }
 .kind-tag.project { background: rgba(255, 255, 255, .92); color: #2b438d; border: 1px solid rgba(43,67,141,.25); }
 .kind-tag.inline { position: static; display: inline-block; margin-right: 0.7rem; font-size: 0.76rem; padding: 0.22rem 0.7rem; box-shadow: none; vertical-align: middle; letter-spacing: 0.06em; }
+.thumbs.cert.wide { width: 72px; height: 30px; } .thumbs.cert.wide img { width: 72px; height: 30px; }

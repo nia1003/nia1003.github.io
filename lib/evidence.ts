@@ -338,8 +338,21 @@ export const EVIDENCE: Record<string, Evidence> = {
         title: 'The project',
         caption: 'Title slide of the project briefing by Dr. Chiu-Han Hsiao, Academia Sinica CITI (March 2025): advanced applications of the TAIDE trustworthy generative-AI dialogue engine in medical health education.',
       },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/taide-twin-title.jpg',
+        title: 'Case Manager Twin',
+        caption: 'Earlier project slide from Academia Sinica CITI with Taichung Veterans General Hospital: a TAIDE assistant acting as a digital twin of the case manager for major-illness patients.',
+      },
     ],
     method: [
+      {
+        kind: 'figure',
+        src: '/evidence/taide-rag-flow.png',
+        title: 'Modified RAG flow (my design)',
+        caption: 'Seven steps: read and extract the leaflet PDFs, chunk them, embed, build the vector store; embed the user query, retrieve related chunks by cosine similarity or MMR, generate the answer with TAIDE, then show it and log the user’s feedback as JSON.',
+      },
       {
         kind: 'figure',
         src: '/evidence/taide-schedule.jpg',
@@ -354,6 +367,12 @@ export const EVIDENCE: Record<string, Evidence> = {
       },
     ],
     results: [
+      {
+        kind: 'figure',
+        src: '/evidence/taide-mmr-vs-cosine.jpg',
+        title: 'Retrieval strategies compared',
+        caption: 'Development screenshot: the passages returned for the same question by MMR retrieval (left) and by cosine-similarity retrieval (right), used to choose the retrieval strategy.',
+      },
       {
         kind: 'table',
         caption: 'What each stored point keeps, so a retrieved answer can be traced back.',
@@ -421,6 +440,12 @@ export const EVIDENCE: Record<string, Evidence> = {
         src: '/evidence/ipb-cert-popularity.jpg',
         title: 'Certificate: Popularity Award',
         caption: 'The same competition’s Popularity Award for the IPB team (Liang-Chieh Lee and five teammates), 16 March 2024.',
+      },
+      {
+        kind: 'figure',
+        src: '/evidence/cert-tunghai-third.jpg',
+        title: 'Third Place, Sustainable Creation Hackathon',
+        caption: 'Tunghai University Sustainable Creation Hackathon, Smart Healthcare track: Third Place prize (NT$10,000), December 2023.',
       },
     ],
   },
