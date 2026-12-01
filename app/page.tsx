@@ -126,6 +126,17 @@ export default function Home() {
         />
         </div>
 
+        <div className="portrait-strip">
+        <DeckStrip
+          title="At club events"
+          caption="Photos from the club’s Instagram."
+          slides={[
+            { src: '/evidence/club-mixer.jpg', caption: 'Speaking at the end-of-term mixer, fall 2025 (posted Jan 2026).' },
+            { src: '/evidence/club-welcome-2026.jpg', caption: 'With members at the spring 2026 welcome party (posted Mar 2026).' },
+          ]}
+        />
+        </div>
+
         <div className="club-reels">
           <figure>
             <video src="/evidence/club-officers-intro.mp4" poster="/evidence/club-officers-intro.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Nia introducing the club officers at the welcome session" />
