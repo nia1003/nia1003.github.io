@@ -21,7 +21,7 @@ export default function ProjectArrows({ prev, next }: { prev: P; next: P }) {
     const onStart = (e: TouchEvent) => {
       if (document.body.dataset.lightbox) { scrollable = true; return }
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY
-      scrollable = !!(e.target as HTMLElement).closest('.ev-scroll, .diagram-box')
+      scrollable = !!(e.target as HTMLElement).closest('.ev-scroll, .diagram-box, .deck-track')
     }
     const onEnd = (e: TouchEvent) => {
       if (scrollable) return

@@ -1,7 +1,7 @@
 // Real outputs from each project (repos, lab notebooks, papers), grouped by the section they support.
 export type EvTable = { kind: 'table'; half?: boolean; caption: string; head: string[]; rows: string[][]; note?: string }
 export type EvFigure = { kind: 'figure'; src: string; caption: string; title?: string; half?: boolean }
-export type EvPhones = { kind: 'phones'; items: { src: string; caption: string }[] }
+export type EvPhones = { kind: 'phones'; half?: boolean; items: { src: string; caption: string }[] }
 export type EvVideo = { kind: 'video'; id: string; caption: string }
 export type EvGallery = { kind: 'gallery'; title?: string; caption?: string; items: { src: string; caption: string }[] }
 export type EvDeck = { kind: 'deck'; half?: boolean; title?: string; caption?: string; slides: { src: string; caption: string }[] }
@@ -408,6 +408,20 @@ export const EVIDENCE: Record<string, Evidence> = {
         title: 'Live demo',
         caption: 'Demonstrating the pillbox and the app at the Coding101 exhibition.',
       },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ipb-cert-silver.jpg',
+        title: 'Certificate: Silver Medal',
+        caption: '2024 Coding101 University Programming Competition, Silver Medal for “IPB Intelligent Pill Butler: smart pillbox and generative-AI application”, 16 March 2024.',
+      },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ipb-cert-popularity.jpg',
+        title: 'Certificate: Popularity Award',
+        caption: 'The same competition’s Popularity Award for the IPB team (Liang-Chieh Lee and five teammates), 16 March 2024.',
+      },
     ],
   },
 
@@ -526,10 +540,6 @@ export const EVIDENCE: Record<string, Evidence> = {
     ],
     results: [
       {
-        kind: 'phones',
-        items: [{ src: '/evidence/clin-chat-demo.mp4', caption: 'MVP: a real conversation with the ClinAI chatbot (screen recording)' }],
-      },
-      {
         kind: 'deck',
         half: true,
         title: 'Validation',
@@ -538,6 +548,11 @@ export const EVIDENCE: Record<string, Evidence> = {
           { src: '/evidence/clin-mvp.jpg', caption: 'MVP feedback: test users aged 48 and 51 found the analysis personal and the questions helpful, and said the chatbot made healthy living feel easier.' },
           { src: '/evidence/clin-validation.jpg', caption: 'Interview quotes: an HR lead at a foreign bank sees employee health as the basis of sustained productivity; a hospital screening doctor needs to answer patients’ questions within limited consultation time.' },
         ],
+      },
+      {
+        kind: 'phones',
+        half: true,
+        items: [{ src: '/evidence/clin-chat-demo.mp4', caption: 'MVP: a real conversation with the ClinAI chatbot (screen recording)' }],
       },
     ],
   },

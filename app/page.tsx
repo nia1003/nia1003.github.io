@@ -1,5 +1,6 @@
 import Nav from '@/components/Nav'
 import ProjectSlider from '@/components/ProjectSlider'
+import ThumbViewer from '@/components/ThumbViewer'
 import { AWARDS, PROFILE, PROJECTS, PUBLICATIONS, SKILLS } from '@/lib/content'
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
       <header className="hero wrap">
         <div className="hero-text">
           <div className="eyebrow">National Taiwan University · Taipei</div>
+          <div className="hero-zh" lang="zh-Hant">李亮節<span className="hero-bpmf" aria-label="Nia in Bopomofo">ㄋㄧㄚ</span></div>
           <h1 className="hero-name">
             Liang-Chieh <em>(Nia)</em> Lee
           </h1>
@@ -60,6 +62,7 @@ export default function Home() {
                   </div>
                 )}
               </div>
+              {p.firstPage && <div className="pub-thumb"><ThumbViewer kind="paper" items={[{ thumb: p.firstPage, full: p.firstPage, caption: `${p.title} (first page)` }]} /></div>}
             </li>
           ))}
         </ol>
@@ -70,7 +73,11 @@ export default function Home() {
           <h2 className="plain-h">Awards</h2>
           <ul className="awards">
             {AWARDS.map(a => (
-              <li key={a.what}><span>{a.what}</span><span className="muted mono">{a.when}</span></li>
+              <li key={a.what}>
+                <span className="aw-text">{a.what}</span>
+                <span className="muted mono aw-when">{a.when}</span>
+                <span className="aw-cert">{a.certs && <ThumbViewer kind="cert" items={a.certs} />}</span>
+              </li>
             ))}
           </ul>
         </div>
@@ -84,16 +91,6 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="footer wrap">
-        <div>
-          <div className="footer-name">{PROFILE.name}</div>
-          <div className="footer-links">
-            <a href={PROFILE.github} target="_blank" rel="noopener">GitHub</a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
-        <div className="mono muted small">NTU · Taipei · 2026</div>
-      </footer>
     </>
   )
 }

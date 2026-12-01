@@ -1,11 +1,21 @@
 import type { EvBlock } from '@/lib/evidence'
 import Lightbox from './Lightbox'
+import DeckStrip from './DeckStrip'
 
 export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
   if (!blocks?.length) return null
+  // pair consecutive half-width blocks; a half block with no partner is centred on its own row
+  const isHalf = (b: EvBlock) => 'half' in b && !!b.half
+  const solo = new Set<number>()
+  let pending = -1
+  blocks.forEach((b, i) => {
+    if (isHalf(b)) { if (pending >= 0) pending = -1; else pending = i }
+    else if (pending >= 0) { solo.add(pending); pending = -1 }
+  })
+  if (pending >= 0) solo.add(pending)
   return (
     <div className="ev-grid">
-      {blocks.map((b, i) => {
+      {blocks.map((b, i) => <div key={i} className={isHalf(b) ? (solo.has(i) ? 'ev-cell solo' : 'ev-cell half') : 'ev-cell'}>{(() => {
         if (b.kind === 'table') {
           const num = (c: string) => /^[\s\d.,%–\-~/×()+<>≤≥$]*$|^\d/.test(c) || c === '—'
           const textCol = b.head.map((_, j) => j > 0 && !b.rows.every(r => num(r[j] ?? '')))
@@ -40,8 +50,8 @@ export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
           )
         if (b.kind === 'deck')
           return (
-            <div key={i} className={b.half ? 'ev-deck half' : 'ev-deck'}>
-              <Lightbox deck slides={b.slides} title={b.title} caption={b.caption} />
+            <div key={i} className={b.half ? 'ev-deck in-half' : 'ev-deck'}>
+              <DeckStrip slides={b.slides} title={b.title} caption={b.caption} />
             </div>
           )
         if (b.kind === 'gallery')
@@ -58,7 +68,7 @@ export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
           )
         if (b.kind === 'phones')
           return (
-            <div key={i} className="ev-phones">
+            <div key={i} className={b.half ? 'ev-phones single' : 'ev-phones'}>
               {b.items.map(f => (
                 <figure key={f.src}>{f.src.endsWith('.mp4') ? <video src={f.src} autoPlay muted loop playsInline preload="metadata" aria-label={f.caption} /> : <img src={f.src} alt={f.caption} loading="lazy" />}<figcaption>{f.caption}</figcaption></figure>
               ))}
@@ -72,7 +82,7 @@ export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
             <figcaption>{b.caption}</figcaption>
           </figure>
         )
-      })}
+      })()}</div>)}
     </div>
   )
 }

@@ -423,6 +423,7 @@ export type Publication = {
   href?: string
   pdf?: string
   site?: string
+  firstPage?: string
 }
 
 export const PUBLICATIONS: Publication[] = [
@@ -434,6 +435,7 @@ export const PUBLICATIONS: Publication[] = [
     href: 'https://arxiv.org/abs/2609.32504',
     pdf: 'https://arxiv.org/pdf/2609.32504',
     site: 'arXiv',
+    firstPage: '/evidence/pub-icassp.jpg',
   },
   {
     title: 'Assessing the Necessity and Impact of Localized Traditional Chinese Function Calling Benchmarks',
@@ -443,6 +445,7 @@ export const PUBLICATIONS: Publication[] = [
     href: 'https://aclanthology.org/2024.rocling-1.26/',
     pdf: 'https://aclanthology.org/2024.rocling-1.26.pdf',
     site: 'ACL Anthology',
+    firstPage: '/evidence/pub-rocling.jpg',
   },
 ]
 
@@ -509,9 +512,18 @@ export const EXPERIENCE: Role[] = [
   },
 ]
 
-export const AWARDS = [
+export type Award = { what: string; when: string; certs?: { thumb: string; full: string; caption: string }[] }
+
+export const AWARDS: Award[] = [
   { what: 'Second Place, NTUE Entrepreneurship Competition (ClinAI)', when: 'May 2024' },
-  { what: 'Silver Medal and Popularity Award, Coding101 (IPB)', when: 'Mar 2024' },
+  {
+    what: 'Silver Medal and Popularity Award, Coding101 (IPB)',
+    when: 'Mar 2024',
+    certs: [
+      { thumb: '/evidence/cert-c101-silver-sm.jpg', full: '/evidence/ipb-cert-silver.jpg', caption: 'Coding101 2024: Silver Medal certificate, 16 March 2024.' },
+      { thumb: '/evidence/cert-c101-pop-sm.jpg', full: '/evidence/ipb-cert-popularity.jpg', caption: 'Coding101 2024: Popularity Award certificate, 16 March 2024.' },
+    ],
+  },
   { what: 'Silver Medal, ATONA Case Competition, Taipei City Government', when: 'Mar 2024' },
   { what: 'Third Place, Smart Healthcare, Tunghai University Sustainable Creation Hackathon', when: 'Dec 2023' },
   { what: 'Academic Award (Top 5%), National Taiwan University', when: 'Fall 2023' },
