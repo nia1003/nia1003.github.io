@@ -190,7 +190,7 @@ const ALL: Project[] = [
     repo: 'deepfake-cascade-fusion',
     org: 'NTU IM Optimization Lab · Prof. Frank Yeong-Sung Lin',
     period: 'Feb 2026 – present',
-    role: 'Project lead (team of six)',
+    role: 'Project lead',
     cover: '/covers/cascadeguard.jpg',
     tagline:
       'Cost-aware deepfake forensics: run cheap detectors first and forward only uncertain videos, instead of running every detector on every input.',
@@ -222,7 +222,7 @@ const ALL: Project[] = [
       'Thresholds tuned on one half of the data often violate the FAR limit on the other half, so held-out results are reported.',
     ],
     myPart: [
-      'Led the six-person team and the cascade design.',
+      'Led the team and the cascade design.',
       'Optimized cascade order and dual thresholds; used coarse-to-fine grid search and MILP for parallel fusion.',
     ],
     stack: ['Python', 'PyTorch', 'HiGHS (MILP)', 'Geometric programming', 'NumPy'],
@@ -336,7 +336,7 @@ const ALL: Project[] = [
     repo: 'ipb-pill-butler',
     org: 'Coding101 · Silver Medal and Popularity Award',
     period: 'Jan 2024 – Mar 2024',
-    role: 'Team lead (team of six)',
+    role: 'Team lead',
     video: { id: 'XBxOqpzMrxI', captions: '/evidence/ipb-demo-en.json' },
     cover: '/covers/ipb.jpg',
     tagline:
@@ -386,7 +386,7 @@ const ALL: Project[] = [
     repo: 'foco-app',
     org: 'National Taiwan University · team project',
     period: 'Spring 2026',
-    role: 'Team member (team of six)',
+    role: 'Team member',
     cover: '/covers/foco.jpg',
     phones: [
       { src: '/evidence/foco-demo-session.mp4', poster: '/evidence/foco-demo-session.jpg', label: 'Pet, focus session, reflection' },
@@ -420,7 +420,7 @@ const ALL: Project[] = [
       'Usability test (5 users, think-aloud, 5 tasks): mean SUS 69, just above the 68 benchmark, with a wide spread (57.5–80).',
       'The test found three problems (low confidence when operating, moderate reasons to return, too many features at once for new users). Fixed so far: haptic feedback, an optional reflection with a clear skip, a gentler tone, and keyboard and layout bugs; next: a tutorial, a weekly report and a leave-app reminder.',
     ],
-    myPart: ['Built and iterated on the app as one of six team members, including fixes from the usability test.'],
+    myPart: ['Built and iterated on the app as a team member, including fixes from the usability test.'],
     stack: ['TypeScript', 'React Native', 'Expo', 'Supabase', 'Claude API'],
     links: [
       { label: 'Repository', href: 'https://github.com/nia1003/foco-app' },
