@@ -477,7 +477,6 @@ export const EVIDENCE: Record<string, Evidence> = {
           { src: '/evidence/ipb-booth.jpg', caption: 'The booth with the project poster: smart pillbox, AI voice assistant and MedApp.' },
           { src: '/evidence/ipb-demo.jpg', caption: 'Demonstrating the pillbox and the app to visitors.' },
           { src: '/evidence/ipb-award.jpg', caption: 'The team receiving the Silver Medal (NT$20,000).' },
-          { src: '/evidence/ipb-popularity-board.jpg', caption: 'The Popularity Award, voted by visitors.' },
         ],
       },
       {
