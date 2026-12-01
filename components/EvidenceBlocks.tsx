@@ -26,6 +26,18 @@ export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
               <figcaption>{b.caption}</figcaption>
             </figure>
           )
+        if (b.kind === 'gallery')
+          return (
+            <figure key={i} className="ev-gallery">
+              {b.title && <div className="ev-title">{b.title}</div>}
+              <div className="ev-gallery-row">
+                {b.items.map(f => (
+                  <a key={f.src} href={f.src} target="_blank" rel="noopener"><img src={f.src} alt={f.caption} loading="lazy" /><span>{f.caption}</span></a>
+                ))}
+              </div>
+              {b.caption && <figcaption>{b.caption}</figcaption>}
+            </figure>
+          )
         if (b.kind === 'phones')
           return (
             <div key={i} className="ev-phones">

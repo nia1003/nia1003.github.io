@@ -3,7 +3,8 @@ export type EvTable = { kind: 'table'; half?: boolean; caption: string; head: st
 export type EvFigure = { kind: 'figure'; src: string; caption: string; title?: string; half?: boolean }
 export type EvPhones = { kind: 'phones'; items: { src: string; caption: string }[] }
 export type EvVideo = { kind: 'video'; id: string; caption: string }
-export type EvBlock = EvTable | EvFigure | EvPhones | EvVideo
+export type EvGallery = { kind: 'gallery'; title?: string; caption?: string; items: { src: string; caption: string }[] }
+export type EvBlock = EvTable | EvFigure | EvPhones | EvVideo | EvGallery
 export type Evidence = { question?: EvBlock[]; method?: EvBlock[]; results?: EvBlock[] }
 
 export const EVIDENCE: Record<string, Evidence> = {
@@ -180,6 +181,15 @@ export const EVIDENCE: Record<string, Evidence> = {
   },
 
   expertpilot: {
+    question: [
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ep-expert-roc.png',
+        title: 'No single expert is reliable on its own',
+        caption: 'ROC curves of the three binary experts, each specialised in a subset of digits ({0,5,8}, {1,3,7}, {2,4,6,9}): AUC 0.68, 0.59 and 0.64 on the whole test set. Which expert sees an input, and in what order, decides the outcome.',
+      },
+    ],
     results: [
       {
         kind: 'table',
@@ -190,12 +200,44 @@ export const EVIDENCE: Record<string, Evidence> = {
           ['0.9, 0.3', '71.6%', '98.9%'],
           ['0.9, 0.7', '38.8%', '98.9%'],
         ],
-        note: 'Experts specialise in digit subsets {0,5,8}, {1,3,7}, {2,4,6,9}. With the router, 99.8% of inputs are decided at the first step and 99.3% of those decisions are correct (fixed order ABC: 68.8% and 41.3%), so errors rarely propagate down the chain.',
+        note: 'With the router, 99.8% of inputs are decided at the first step and 99.3% of those decisions are correct (fixed order ABC: 68.8% and 41.3%), so errors rarely propagate down the chain.',
+      },
+      {
+        kind: 'figure',
+        src: '/evidence/ep-cm-fixed.png',
+        title: 'Fixed order: errors pile up at the first expert',
+        caption: 'Per-expert confusion matrices with a fixed order (α = 0.7, β = 0.3). Expert A accepts 4,036 inputs it should have passed on, and these errors propagate down the chain.',
+      },
+      {
+        kind: 'figure',
+        src: '/evidence/ep-cm-router.png',
+        title: 'Learned router: almost every input reaches the right expert first',
+        caption: 'Same thresholds with the learned router: false accepts drop to 24, 27 and 23 per expert.',
+      },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ep-order-dist.png',
+        title: 'The router uses all six orders',
+        caption: 'Expert order chosen by the router for the 10,000 test inputs. It does not collapse to one fixed order: each order is used for 10–20% of inputs, depending on the input.',
       },
     ],
   },
 
   'breeze-function-calling': {
+    question: [
+      {
+        kind: 'table',
+        half: true,
+        caption: 'Share of the pretraining corpus by language (cited in the paper).',
+        head: ['Language', 'Share'],
+        rows: [
+          ['English', '89.7%'],
+          ['Chinese', '0.13%'],
+        ],
+        note: 'With so little Chinese training data, a model that calls tools well in English may not do so in Traditional Chinese, and no benchmark could check.',
+      },
+    ],
     method: [
       {
         kind: 'table',
@@ -206,7 +248,7 @@ export const EVIDENCE: Record<string, Evidence> = {
           ['Simple, multiple, parallel, parallel-multiple', 'Executing the call', '100 each'],
           ['Irrelevance detection', 'No call should be made', '380'],
         ],
-        note: 'Queries and reference answers were localized for Taiwanese usage: ROC calendar dates, local addresses and phone numbers, names and domain terms.',
+        note: 'Built on Gorilla’s APIBench methodology. Queries and reference answers were localized for Taiwanese usage: ROC calendar dates, local addresses and phone numbers, names and domain terms.',
       },
     ],
     results: [
@@ -223,9 +265,15 @@ export const EVIDENCE: Record<string, Evidence> = {
       },
       {
         kind: 'figure',
+        src: '/evidence/breeze-radar.png',
+        title: 'All nine categories at a glance',
+        caption: 'Paper Figure 1: per-category accuracy of the four models on the Traditional Chinese benchmark (left) and the English Berkeley Function Calling Leaderboard (right). The Chinese shapes are smaller and less even.',
+      },
+      {
+        kind: 'figure',
         src: '/evidence/breeze-zh-vs-en.png',
         title: 'Traditional Chinese vs. English, per model',
-        caption: 'Light: Traditional Chinese; dark: English. The gap widens on harder tasks such as parallel-multiple calls, but not everywhere (GPT-4o multiple-exec: 84% vs. 78%).',
+        caption: 'Paper Figure 2. Light: Traditional Chinese; dark: English. The gap widens on harder tasks such as parallel-multiple calls, but not everywhere (GPT-4o multiple-exec: 84% vs. 78%).',
       },
     ],
   },
@@ -261,10 +309,81 @@ export const EVIDENCE: Record<string, Evidence> = {
   },
 
   ipb: {
-    results: [{ kind: 'video', id: 'XBxOqpzMrxI', caption: 'Demo: sorting, dispensing, voice reminders and the caregiver app.' }],
+    question: [
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ipb-why.jpg',
+        title: 'Why medication management',
+        caption: 'From the team’s Coding101 deck: medication safety affects patients directly, adds to caregivers’ load, and drives up healthcare costs.',
+      },
+    ],
+    method: [
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ipb-features.jpg',
+        title: 'Three parts',
+        caption: '1. Automatic sorting and dispensing. 2. AI voice assistant (chat, dispensing, dose monitoring). 3. MedApp for caregivers (prescriptions, medication status).',
+      },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ipb-prototype.jpg',
+        title: 'Working prototype',
+        caption: 'Image recognition plus weight sensing sort each pill; the box dispenses at dose time and the computer records each pickup.',
+      },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ipb-box-top.jpg',
+        title: 'Top half: sorting',
+        caption: 'A funnel drops one pill onto a weighing platform; an image model identifies it, and a push motor turns left or right to route it to its storage bin.',
+      },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ipb-box-bottom.jpg',
+        title: 'Bottom half: dispensing',
+        caption: 'At dose time a dispensing motor releases the pills into the tray; a second weight sensor checks that they were taken.',
+      },
+      {
+        kind: 'figure',
+        src: '/evidence/ipb-medapp.jpg',
+        title: 'MedApp (my part)',
+        caption: 'Caregiver web app built with React, Express and MongoDB: the current time, active prescriptions, and the medicine names and doses due in each time slot.',
+      },
+    ],
+    results: [
+      { kind: 'video', id: 'XBxOqpzMrxI', caption: 'Demo: sorting, dispensing, voice reminders and the caregiver app.' },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ipb-award.jpg',
+        title: 'Silver Medal, Coding101 2024',
+        caption: 'The team receiving the Silver Medal (NT$20,000) at Coding101, March 2024.',
+      },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/ipb-demo.jpg',
+        title: 'Live demo',
+        caption: 'Demonstrating the pillbox and the app at the Coding101 exhibition.',
+      },
+    ],
   },
 
   foco: {
+    method: [
+      {
+        kind: 'phones',
+        items: [
+          { src: '/evidence/foco-task.jpg', caption: 'Planning a task' },
+          { src: '/evidence/foco-missions.jpg', caption: 'Missions that earn XP' },
+          { src: '/evidence/foco-profile.jpg', caption: 'Profile and pet level' },
+        ],
+      },
+    ],
     results: [
       {
         kind: 'phones',
@@ -273,6 +392,54 @@ export const EVIDENCE: Record<string, Evidence> = {
           { src: '/evidence/foco-analysis.jpg', caption: 'Weekly stats and top distractions' },
           { src: '/evidence/foco-pet.jpg', caption: 'Choosing a pet' },
         ],
+      },
+    ],
+  },
+
+  clinai: {
+    question: [
+      {
+        kind: 'gallery',
+        title: 'The gap ClinAI addresses',
+        caption: 'From the team’s final pitch: over 70% of people aged 45+ show an abnormal result in a health check each year; only 27% use government preventive care and hear their report explained; a doctor has about 7 minutes per patient, too little for a personal improvement plan.',
+        items: [
+          { src: '/evidence/clin-stat-abnormal.jpg', caption: '70%+ of 45+ have abnormal results' },
+          { src: '/evidence/clin-stat-preventive.jpg', caption: 'Only 27% get their report explained' },
+          { src: '/evidence/clin-stat-7min.jpg', caption: '~7 minutes per consultation' },
+        ],
+      },
+    ],
+    method: [
+      {
+        kind: 'figure',
+        src: '/evidence/clin-flow.jpg',
+        title: 'Conversation flow',
+        caption: 'A chatbot built on the Breeze-7B language model: the user’s question and documents (screening report, prescription) are parsed for keywords, combined with a user database and a health-knowledge database, and answered with personalised suggestions.',
+      },
+      {
+        kind: 'gallery',
+        title: 'App design',
+        items: [
+          { src: '/evidence/clin-app-qa.jpg', caption: 'Ask a health question, get an instant answer' },
+          { src: '/evidence/clin-app-plan.jpg', caption: 'Personal health plan from prescription details' },
+          { src: '/evidence/clin-app-report.jpg', caption: 'Explaining a complex screening report, with follow-up' },
+        ],
+      },
+    ],
+    results: [
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/clin-mvp.jpg',
+        title: 'MVP feedback',
+        caption: 'Test users aged 48 and 51 found the analysis personal and the questions helpful, and said the chatbot’s suggestions lowered the barrier to a healthier routine.',
+      },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/clin-validation.jpg',
+        title: 'Business-model validation',
+        caption: 'Interview quotes: an HR lead at a foreign bank sees employee health as the basis of sustained productivity; a hospital screening doctor needs to answer patients’ questions within limited consultation time.',
       },
     ],
   },
