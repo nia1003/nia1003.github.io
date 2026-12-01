@@ -454,7 +454,7 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
 .club-cert { display: flex; align-items: center; gap: 1rem; }
 .club-workshop { display: block; color: inherit; text-decoration: none; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
 .club-workshop:hover { transform: translateY(-3px); }
-.club-workshop img { width: 100%; display: block; aspect-ratio: 557 / 308; object-fit: cover; }
+.club-workshop img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 22%; }
 .club-workshop-body { padding: 1.1rem 1.3rem 1.3rem; }
 .club-workshop-body h3 { margin: 0.25rem 0 0.5rem; font-size: 1.12rem; line-height: 1.35; }
 .club-workshop-body p, .club-workshop-body li { font-size: 0.93rem; }
@@ -469,3 +469,5 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
 @media (max-width: 860px) { .club { grid-template-columns: 1fr; } .club-reels figure { width: 42%; } }
 .club-cert .thumbs.cert.wide, .club-cert .thumbs.cert.wide img { width: 200px; height: 141px; }
 .club-cert { align-items: flex-end; }
+.portrait-strip { margin-bottom: 2.4rem; }
+.portrait-strip .strip-slide { flex-basis: min(300px, 70%); }

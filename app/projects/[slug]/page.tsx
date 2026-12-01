@@ -31,6 +31,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const next = PROJECTS[(i + 1) % PROJECTS.length]
   const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length]
   const ev = EVIDENCE[p.slug] ?? {}
+  const isProject = p.kind === 'project'
+  const H = isProject ? ['Issue', 'Solution', 'Impact'] : ['Research question', 'Method', 'Results']
 
   return (
     <>
@@ -63,14 +65,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
 
         <section className="block">
-          <h2><span className="num">01</span> Research question</h2>
+          <h2><span className="num">01</span> {H[0]}</h2>
           <p className="lead-q">{p.question}</p>
           <p>{p.problem}</p>
           <EvidenceBlocks blocks={ev.question} />
         </section>
 
         <section className="block">
-          <h2><span className="num">02</span> Method</h2>
+          <h2><span className="num">02</span> {H[1]}</h2>
           <div className="diagram-box"><Mermaid code={p.diagram} /></div>
           {p.diagramNote && <p className="muted small">{p.diagramNote}</p>}
           <ul>{p.approach.map(a => <li key={a}>{a}</li>)}</ul>
@@ -80,7 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
 
         <section className="block">
-          <h2><span className="num">03</span> Results</h2>
+          <h2><span className="num">03</span> {H[2]}</h2>
           <div className="metric-row">
             {p.metrics.map(m => (
               <div key={m.label} className="metric"><div className="metric-v">{m.value}</div><div className="metric-l">{m.label}</div></div>

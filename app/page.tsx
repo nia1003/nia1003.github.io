@@ -95,7 +95,7 @@ export default function Home() {
           </div>
 
           <a className="club-workshop" href="https://www.linkedin.com/pulse/workshop-recapthe-new-ai-era-from-concepts-human-ai-collaboration-kymic/" target="_blank" rel="noopener">
-            <img src="/evidence/club-workshop.jpg" alt="Nia teaching the NTU AI Club's first workshop" />
+            <img src="/evidence/club-workshop-1.jpg" alt="Nia teaching the NTU AI Club's first workshop" />
             <div className="club-workshop-body">
               <div className="kicker">Workshop · Oct 2025</div>
               <h3>The New AI Era: From Concepts to Human–AI Collaboration</h3>
@@ -111,10 +111,25 @@ export default function Home() {
           </a>
         </div>
 
+        <div className="portrait-strip">
+        <DeckStrip
+          title="Teaching the workshop"
+          caption="Photos from the club’s post on the October 2025 workshop: AI, machine learning and deep learning; RAG; prompt engineering; and the hands-on session."
+          slides={[
+            { src: '/evidence/club-workshop-1.jpg', caption: 'Opening the workshop “The New AI Era: From Concepts to Human–AI Collaboration”.' },
+            { src: '/evidence/club-workshop-2.jpg', caption: 'How AI, machine learning and deep learning relate.' },
+            { src: '/evidence/club-workshop-3.jpg', caption: 'RAG: letting the model look things up in outside sources so it does not make answers up.' },
+            { src: '/evidence/club-workshop-4.jpg', caption: 'Prompt engineering: giving clear instructions to steer the model.' },
+            { src: '/evidence/club-workshop-5.jpg', caption: 'Members working through the hands-on part on their laptops.' },
+            { src: '/evidence/club-workshop-6.jpg', caption: 'The hands-on session, where members tried the RAG demo and the Gandalf prompt challenge.' },
+          ]}
+        />
+        </div>
+
         <div className="club-reels">
           <figure>
-            <video src="/evidence/club-welcome-party.mp4" poster="/evidence/club-welcome-party.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="NTU AI Club welcome party" />
-            <figcaption>Club welcome party</figcaption>
+            <video src="/evidence/club-officers-intro.mp4" poster="/evidence/club-officers-intro.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Nia introducing the club officers at the welcome session" />
+            <figcaption>Introducing the officers and partner companies at the welcome session</figcaption>
           </figure>
           <figure>
             <video src="/evidence/club-roundtable.mp4" poster="/evidence/club-roundtable.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="NTU AI Club round table with CakeResume" />
