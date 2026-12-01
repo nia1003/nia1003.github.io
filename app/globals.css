@@ -479,7 +479,7 @@ body { overflow-x: clip; }
 
 /* competitions inside Extracurricular */
 .comp { margin-top: 3.6rem; }
-.comp-text { max-width: 760px; margin-bottom: 0.6rem; }
+.comp-text { max-width: 760px; margin-bottom: 1.4rem; }
 .comp-text h3 { font-size: 1.35rem; margin: 0.3rem 0 0.2rem; }
 .comp-text h3 .muted { font-weight: 400; }
 .comp-sub { color: var(--text-2); font-size: 0.92rem; margin: 0 0 0.8rem; }

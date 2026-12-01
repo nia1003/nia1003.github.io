@@ -1,7 +1,6 @@
 import Nav from '@/components/Nav'
 import ProjectSlider from '@/components/ProjectSlider'
 import ThumbViewer from '@/components/ThumbViewer'
-import DeckStrip from '@/components/DeckStrip'
 import { AWARDS, PROFILE, PROJECTS, PUBLICATIONS, SKILLS } from '@/lib/content'
 
 export default function Home() {
@@ -120,13 +119,12 @@ export default function Home() {
               <li>Promoted through cruise-themed MRT carriages with an AR ocean you open from a QR code.</li>
             </ul>
           </div>
-          <DeckStrip
-            slides={[
-              { src: '/evidence/atcc-award.jpg', caption: 'With the second-place certificate at the final.' },
-              { src: '/evidence/atcc-team.jpg', caption: 'Team Sparkool at the final.' },
-              { src: '/evidence/cert-atcc-silver.jpg', caption: 'Certificate: Second Place, Taipei City Government case track.' },
-            ]}
-          />
+        </div>
+
+        <div className="bleed-row">
+          <figure style={{ flexGrow: 0.75, aspectRatio: '3 / 4' }}><img src="/evidence/atcc-award.jpg" alt="Nia with the ATCC second-place certificate" /><figcaption>Second place at the final</figcaption></figure>
+          <figure style={{ flexGrow: 2.08, aspectRatio: '2.08 / 1' }}><img style={{ objectPosition: '50% 74%' }} src="/evidence/atcc-team.jpg" alt="Team Sparkool at the ATCC final" /><figcaption>Team Sparkool</figcaption></figure>
+          <figure style={{ flexGrow: 0.697, aspectRatio: '1338 / 1920' }}><img src="/evidence/cert-atcc-silver.jpg" alt="ATCC second-place certificate" /><figcaption>Certificate, Taipei City Government track</figcaption></figure>
         </div>
       </section>
 
