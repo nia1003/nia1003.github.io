@@ -6,6 +6,8 @@ import Mermaid from '@/components/Mermaid'
 import Cover from '@/components/Cover'
 import { PROJECTS } from '@/lib/content'
 import { EVIDENCE } from '@/lib/evidence'
+import EvidenceBlocks from '@/components/EvidenceBlocks'
+import ProjectArrows from '@/components/ProjectArrows'
 
 export const dynamicParams = false
 
@@ -25,6 +27,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (i < 0) notFound()
   const p = PROJECTS[i]
   const next = PROJECTS[(i + 1) % PROJECTS.length]
+  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length]
   const ev = EVIDENCE[p.slug] ?? {}
 
   return (
@@ -56,6 +59,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <h2><span className="num">01</span> Research question</h2>
           <p className="lead-q">{p.question}</p>
           <p>{p.problem}</p>
+          <EvidenceBlocks blocks={ev.question} />
         </section>
 
         <section className="block">
@@ -65,6 +69,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <ul>{p.approach.map(a => <li key={a}>{a}</li>)}</ul>
           <p className="mine"><span className="kicker">My part</span>{p.myPart.join(' ')}</p>
           <div className="tags">{p.stack.map(s => <span key={s} className="tag">{s}</span>)}</div>
+          <EvidenceBlocks blocks={ev.method} />
         </section>
 
         <section className="block">
@@ -76,49 +81,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
           <ul>{p.results.map(r => <li key={r}>{r}</li>)}</ul>
 
-          {ev.table && (
-            <figure className="ev-table">
-              <figcaption>{ev.table.caption}</figcaption>
-              <div className="ev-scroll">
-                <table>
-                  <thead><tr>{ev.table.head.map(h => <th key={h}>{h}</th>)}</tr></thead>
-                  <tbody>{ev.table.rows.map(r => <tr key={r[0]}>{r.map((c, k) => <td key={k}>{c}</td>)}</tr>)}</tbody>
-                </table>
-              </div>
-              {ev.table.note && <p className="ev-note">{ev.table.note}</p>}
-            </figure>
-          )}
-
-          {ev.figures?.map(f => (
-            <figure key={f.src} className="ev-fig">
-              <img src={f.src} alt={f.caption} loading="lazy" />
-              <figcaption>{f.caption}</figcaption>
-            </figure>
-          ))}
-
-          {ev.phones && (
-            <div className="ev-phones">
-              {ev.phones.map(f => (
-                <figure key={f.src}><img src={f.src} alt={f.caption} loading="lazy" /><figcaption>{f.caption}</figcaption></figure>
-              ))}
-            </div>
-          )}
-
-          {ev.video && (
-            <figure className="ev-fig">
-              <div className="ev-video">
-                <iframe src={`https://www.youtube-nocookie.com/embed/${ev.video.id}`} title={ev.video.caption} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
-              </div>
-              <figcaption>{ev.video.caption}</figcaption>
-            </figure>
-          )}
+          <EvidenceBlocks blocks={ev.results} />
         </section>
 
-        <Link href={`/projects/${next.slug}/`} className="next">
-          <span className="kicker">Next project</span>
-          <span className="next-name">{next.name} →</span>
-        </Link>
       </article>
+      <ProjectArrows prev={{ slug: prev.slug, name: prev.name }} next={{ slug: next.slug, name: next.name }} />
     </>
   )
 }
