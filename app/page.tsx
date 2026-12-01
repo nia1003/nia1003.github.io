@@ -1,6 +1,7 @@
 import Nav from '@/components/Nav'
 import ProjectSlider from '@/components/ProjectSlider'
 import ThumbViewer from '@/components/ThumbViewer'
+import DeckStrip from '@/components/DeckStrip'
 import { AWARDS, PROFILE, PROJECTS, PUBLICATIONS, SKILLS } from '@/lib/content'
 
 export default function Home() {
@@ -105,6 +106,27 @@ export default function Home() {
           <figure style={{ flexGrow: 0.8 }}><img src="/evidence/club-mixer.jpg" alt="Nia speaking at the club’s end-of-term mixer" /><figcaption>End-of-term mixer</figcaption></figure>
           <figure style={{ flexGrow: 0.8 }}><img src="/evidence/club-welcome-2026.jpg" alt="Nia at the club’s welcome party" /><figcaption>Welcome party</figcaption></figure>
           <figure style={{ flexGrow: 0.5625 }}><video src="/evidence/club-roundtable.mp4" poster="/evidence/club-roundtable.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Club round table with CakeResume" /><figcaption>Round table with CakeResume</figcaption></figure>
+        </div>
+
+        <div className="wrap comp">
+          <div className="comp-text">
+            <div className="kicker">Competition · Jan–Mar 2024</div>
+            <h3>21st ATCC Business Case Competition <span className="muted">· Silver Medal</span></h3>
+            <p className="comp-sub">Taipei City Government case track · team Sparkool, five NTU students</p>
+            <p>The city asked how Taipei could help its startups go abroad and bring foreign startups to Taipei. Our answer was <strong>Spotlight Cruise</strong>, a competition run with Taipei’s sister city Fukuoka:</p>
+            <ul>
+              <li>Two days in Fukuoka, three days on a cruise ship, two days in Taipei, ending at Meet Taipei.</li>
+              <li>Built on interviews with startup founders and a test run: an online meetup and Gather Town startup expo with founders and mentors.</li>
+              <li>Promoted through cruise-themed MRT carriages with an AR ocean you open from a QR code.</li>
+            </ul>
+          </div>
+          <DeckStrip
+            slides={[
+              { src: '/evidence/atcc-award.jpg', caption: 'With the second-place certificate at the final.' },
+              { src: '/evidence/atcc-team.jpg', caption: 'Team Sparkool at the final.' },
+              { src: '/evidence/cert-atcc-silver.jpg', caption: 'Certificate: Second Place, Taipei City Government case track.' },
+            ]}
+          />
         </div>
       </section>
 

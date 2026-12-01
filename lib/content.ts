@@ -546,9 +546,9 @@ export const AWARDS: Award[] = [
     ],
   },
   {
-    what: 'Silver Medal, ATONA Case Competition, Taipei City Government',
+    what: 'Silver Medal, ATCC National Collegiate Business Case Competition (Taipei City Government case track)',
     when: 'Mar 2024',
-    certs: [{ thumb: '/evidence/cert-atcc-silver-sm.jpg', full: '/evidence/cert-atcc-silver.jpg', caption: '2023 ATCC (ATONA) Case Competition, Taipei City Government track: Second Place, team Sparkool.' }],
+    certs: [{ thumb: '/evidence/cert-atcc-silver-sm.jpg', full: '/evidence/cert-atcc-silver.jpg', caption: '21st ATCC National Collegiate Business Case Competition, Taipei City Government case track: Second Place, team Sparkool.' }],
   },
   {
     what: 'Third Place, Smart Healthcare, Tunghai University Sustainable Creation Hackathon',

@@ -476,3 +476,12 @@ body { overflow-x: clip; }
 .ev-cell.half .ev-fig img, .ev-cell.half .ev-phones video, .ev-cell.half .ev-phones img { width: auto; max-width: 100%; height: auto; max-height: 440px; margin: 0 auto; }
 .ev-cell.half .ev-phones.single figure { width: auto; }
 .ev-cell.half .ev-fig figcaption, .ev-cell.half .ev-phones figcaption { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* competitions inside Extracurricular */
+.comp { margin-top: 3.6rem; }
+.comp-text { max-width: 760px; margin-bottom: 0.6rem; }
+.comp-text h3 { font-size: 1.35rem; margin: 0.3rem 0 0.2rem; }
+.comp-text h3 .muted { font-weight: 400; }
+.comp-sub { color: var(--text-2); font-size: 0.92rem; margin: 0 0 0.8rem; }
+.comp-text ul { padding-left: 1.1rem; }
+.comp-text li { margin-bottom: 0.4rem; }
