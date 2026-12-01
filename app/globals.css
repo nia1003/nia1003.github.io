@@ -482,3 +482,18 @@ body { overflow-x: clip; }
 .bleed-row + .bleed-row { margin-top: 4px; }
 .bleed-row figure:has(video[controls]) figcaption { top: 0; bottom: auto; padding: 0.8rem 1rem 2rem; background: linear-gradient(rgba(0,0,0,.55), transparent); pointer-events: none; }
 .comp .club-cert .thumbs.cert, .comp .club-cert .thumbs.cert img { width: 118px; height: 169px; }
+
+/* side card: a large photo with the certificate in front (bottom-left) */
+.side-card { position: relative; width: 360px; padding: 0 0 26px 26px; }
+.side-photo { display: block; position: relative; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); color: #fff; text-decoration: none; }
+.side-card.portrait .side-photo { aspect-ratio: 3 / 4; }
+.side-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+a.side-photo:hover img { transform: scale(1.04); }
+.side-tag { position: absolute; right: 0; left: 0; top: 0; padding: 0.8rem 1rem 2rem; font-size: 0.82rem; font-weight: 600; text-align: right; background: linear-gradient(rgba(0,0,0,.5), transparent); }
+.side-cert { position: absolute; left: 0; bottom: 0; z-index: 2; }
+.side-cert .thumbs.cert.wide, .side-cert .thumbs.cert.wide img { width: 190px; height: 134px; }
+/* the certificate laid over the one she is holding in the photo */
+.held-cert { position: absolute; z-index: 2; left: 158px; top: 269px; width: 90px; transform: rotate(-13deg); }
+.held-cert .thumbs.cert, .held-cert .thumbs.cert img { width: 100%; height: auto; aspect-ratio: 1338 / 1920; }
+.held-cert .thumbs.cert img { transform: none; }
+@media (max-width: 860px) { .side-card { width: min(360px, 100%); } }

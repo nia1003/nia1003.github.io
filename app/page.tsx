@@ -92,9 +92,14 @@ export default function Home() {
                 <a className="club-link" href="https://www.linkedin.com/pulse/workshop-recapthe-new-ai-era-from-concepts-human-ai-collaboration-kymic/" target="_blank" rel="noopener">Workshop recap ↗</a>
               </div>
             </div>
-            <div className="club-cert">
-              <ThumbViewer kind="cert" wide items={[{ thumb: '/evidence/club-appointment-sm.jpg', full: '/evidence/club-appointment.jpg', caption: 'NTUAI Club Certificate of Appointment: Executive President 2024–25 and 2025–26, President 2026–27.' }]} />
-              <span className="muted small">Certificate of Appointment</span>
+            <div className="side-card">
+              <a className="side-photo" href="https://www.linkedin.com/pulse/workshop-recapthe-new-ai-era-from-concepts-human-ai-collaboration-kymic/" target="_blank" rel="noopener" aria-label="Read the club’s workshop recap on LinkedIn">
+                <img src="/evidence/club-linkedin-cover.jpg" alt="Nia teaching the club’s first workshop, from the LinkedIn recap" />
+                <span className="side-tag">Workshop recap on LinkedIn ↗</span>
+              </a>
+              <div className="side-cert">
+                <ThumbViewer kind="cert" wide items={[{ thumb: '/evidence/club-appointment-sm.jpg', full: '/evidence/club-appointment.jpg', caption: 'NTUAI Club Certificate of Appointment: Executive President 2024–25 and 2025–26, President 2026–27.' }]} />
+              </div>
             </div>
           </div>
         </div>
@@ -122,21 +127,20 @@ export default function Home() {
                 <li>Promotion through cruise-themed MRT carriages with an AR ocean opened from a QR code.</li>
               </ul>
             </div>
-            <div className="club-cert">
-              <ThumbViewer kind="cert" items={[{ thumb: '/evidence/cert-atcc-silver-sm.jpg', full: '/evidence/cert-atcc-silver.jpg', caption: '21st ATCC National Collegiate Business Case Competition, Taipei City Government case track: Second Place, team Sparkool (6 March 2024).' }]} />
-              <span className="muted small">Certificate · Second Place</span>
+            <div className="side-card portrait">
+              <div className="side-photo"><img src="/evidence/atcc-award.jpg" alt="Nia holding the ATCC second-place certificate at the final" /></div>
+              <div className="held-cert">
+                <ThumbViewer kind="cert" items={[{ thumb: '/evidence/cert-atcc-silver-sm.jpg', full: '/evidence/cert-atcc-silver.jpg', caption: '21st ATCC National Collegiate Business Case Competition, Taipei City Government case track: Second Place, team Sparkool (6 March 2024).' }]} />
+              </div>
             </div>
           </div>
         </div>
 
         <div className="bleed-row">
-          <figure style={{ flexGrow: 0.75, aspectRatio: '3 / 4' }}><img src="/evidence/atcc-award.jpg" alt="Nia with the ATCC second-place certificate" /><figcaption>Second place at the final</figcaption></figure>
+          <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-cheers.mp4" poster="/evidence/atcc-cheers.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Founders sending the team their support" /><figcaption>Founders cheering the team on</figcaption></figure>
           <figure style={{ flexGrow: 1, aspectRatio: '1 / 1' }}><img style={{ objectPosition: '50% 70%' }} src="/evidence/atcc-team.jpg" alt="Team Sparkool at the ATCC final" /><figcaption>Team Sparkool</figcaption></figure>
           <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-interviews.mp4" poster="/evidence/atcc-interviews.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Interviews with startup founders on expanding to Japan" /><figcaption>Interviews with startup founders</figcaption></figure>
-        </div>
-        <div className="bleed-row">
           <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-expo.mp4" poster="/evidence/atcc-expo.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="The Gather Town startup expo test run" /><figcaption>Test run: Gather Town startup expo</figcaption></figure>
-          <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-cheers.mp4" poster="/evidence/atcc-cheers.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Founders sending the team their support" /><figcaption>Founders cheering the team on</figcaption></figure>
         </div>
       </section>
 
