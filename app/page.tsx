@@ -130,11 +130,13 @@ export default function Home() {
             <div className="side-pair">
               <div className="side-card atcc">
                 <div className="side-photo"><img src="/evidence/atcc-award-wide.jpg" alt="Nia holding the ATCC second-place certificate at the final" /></div>
-                <div className="held-cert">
+              </div>
+              <div className="team-wrap">
+                <div className="side-photo team"><img src="/evidence/atcc-team.jpg" alt="Team Sparkool at the ATCC final" /></div>
+                <div className="corner-cert">
                   <ThumbViewer kind="cert" items={[{ thumb: '/evidence/cert-atcc-silver-sm.jpg', full: '/evidence/cert-atcc-silver.jpg', caption: '21st ATCC National Collegiate Business Case Competition, Taipei City Government case track: Second Place, team Sparkool (6 March 2024).' }]} />
                 </div>
               </div>
-              <div className="side-photo team"><img src="/evidence/atcc-team.jpg" alt="Team Sparkool at the ATCC final" /></div>
             </div>
           </div>
         </div>

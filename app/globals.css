@@ -496,10 +496,7 @@ a.side-photo:hover img { transform: scale(1.04); }
 /* same photo height as the club card (436px wide at 1114:627 ≈ 245px) */
 .side-card.atcc { width: 257px; padding: 0; }
 .side-card.atcc .side-photo { aspect-ratio: 1600 / 1525; }
-.held-cert { position: absolute; z-index: 2; left: 41.1%; top: 60%; width: 23.8%; transform: rotate(-13deg); }
 
-.held-cert .thumbs.cert, .held-cert .thumbs.cert img { width: 100%; height: auto; aspect-ratio: 1338 / 1920; }
-.held-cert .thumbs.cert img { transform: none; }
 @media (max-width: 860px) { .side-card { width: min(360px, 100%); } }
 /* the club card shows the whole LinkedIn cover, uncropped */
 .side-card.wide { width: 470px; padding: 0 0 58px 34px; }
@@ -512,3 +509,7 @@ a.side-photo:hover img { transform: scale(1.04); }
 .side-pair { display: flex; gap: 12px; align-items: flex-start; }
 .side-photo.team { height: 245px; aspect-ratio: 4 / 3; flex: 0 0 auto; }
 @media (max-width: 860px) { .side-pair { flex-wrap: wrap; } }
+/* certificate in front of the team photo's bottom-right corner, reaching into the space beside it */
+.team-wrap { position: relative; padding: 0 64px 44px 0; }
+.corner-cert { position: absolute; right: 0; bottom: 0; z-index: 2; }
+.corner-cert .thumbs.cert, .corner-cert .thumbs.cert img { width: 112px; height: 161px; }
