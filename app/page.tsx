@@ -142,9 +142,11 @@ export default function Home() {
         </div>
 
         <div className="bleed-row scroll">
-          <figure style={{ aspectRatio: '16 / 9' }}><video src="/evidence/atcc-cheers.mp4" poster="/evidence/atcc-cheers.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Founders sending the team their support" /><figcaption>Founders cheering the team on</figcaption></figure>
-          <figure style={{ aspectRatio: '16 / 9' }}><video src="/evidence/atcc-interviews.mp4" poster="/evidence/atcc-interviews.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Interviews with startup founders on expanding to Japan" /><figcaption>Interviews with startup founders</figcaption></figure>
+          <figure style={{ aspectRatio: '16 / 9' }}><a href="/evidence/atcc-slide-32.jpg" target="_blank" rel="noopener"><img src="/evidence/atcc-slide-32.jpg" alt="Spotlight Cruise route from Fukuoka by cruise ship to Taipei, with the program at each stop" /></a></figure>
+          <figure style={{ aspectRatio: '16 / 9' }}><a href="/evidence/atcc-slide-8.jpg" target="_blank" rel="noopener"><img src="/evidence/atcc-slide-8.jpg" alt="The three days on the cruise ship: learning, meeting and partnering" /></a></figure>
           <figure style={{ aspectRatio: '16 / 9' }}><video src="/evidence/atcc-expo.mp4" poster="/evidence/atcc-expo.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="The Gather Town startup expo test run" /><figcaption>Test run: Gather Town startup expo</figcaption></figure>
+          <figure style={{ aspectRatio: '16 / 9' }}><a href="/evidence/atcc-slide-12.jpg" target="_blank" rel="noopener"><img src="/evidence/atcc-slide-12.jpg" alt="Stakeholders around the Spotlight Cruise competition" /></a></figure>
+          <figure style={{ aspectRatio: '16 / 9' }}><a href="/evidence/atcc-slide-35.jpg" target="_blank" rel="noopener"><img src="/evidence/atcc-slide-35.jpg" alt="Promotion plan: MRT carriages styled as a cruise ship, AR ocean in the windows and an online expo" /></a></figure>
         </div>
       </section>
 

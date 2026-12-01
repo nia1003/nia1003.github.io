@@ -1,7 +1,31 @@
 {
+"/evidence/atcc-award-wide.jpg": [
+1600,
+1525
+],
 "/evidence/atcc-award.jpg": [
 1050,
 1400
+],
+"/evidence/atcc-expo.jpg": [
+1280,
+720
+],
+"/evidence/atcc-slide-12.jpg": [
+2200,
+1238
+],
+"/evidence/atcc-slide-32.jpg": [
+2200,
+1238
+],
+"/evidence/atcc-slide-35.jpg": [
+2200,
+1238
+],
+"/evidence/atcc-slide-8.jpg": [
+2200,
+1238
 ],
 "/evidence/atcc-team.jpg": [
 1600,
@@ -36,8 +60,8 @@
 344
 ],
 "/evidence/cert-atcc-silver.jpg": [
-900,
-1291
+1338,
+1920
 ],
 "/evidence/cert-c101-pop-sm.jpg": [
 240,
@@ -154,6 +178,10 @@
 "/evidence/club-appointment.jpg": [
 652,
 461
+],
+"/evidence/club-linkedin-cover.jpg": [
+1114,
+627
 ],
 "/evidence/club-mixer.jpg": [
 1206,

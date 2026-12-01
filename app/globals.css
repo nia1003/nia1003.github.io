@@ -513,3 +513,4 @@ a.side-photo:hover img { transform: scale(1.04); }
 .team-wrap { position: relative; padding: 0 64px 44px 0; }
 .corner-cert { position: absolute; right: 0; bottom: 0; z-index: 2; }
 .corner-cert .thumbs.cert, .corner-cert .thumbs.cert img { width: 112px; height: 161px; }
+.bleed-row figure > a { display: block; width: 100%; height: 100%; cursor: zoom-in; }
