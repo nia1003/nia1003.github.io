@@ -1,0 +1,2 @@
+name-zh.woff2 is a subset (李亮節ㄋㄧㄚ) of 辰宇落雁體 ChenYuluoyan Thin, licensed under the SIL Open Font License 1.1.
+https://github.com/Chenyu-otf/chenyuluoyan_thin

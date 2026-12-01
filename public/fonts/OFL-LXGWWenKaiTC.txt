@@ -1,2 +1,0 @@
-name-zh.woff2 is a subset (李亮節ㄋㄧㄚ) of LXGW WenKai TC by LXGW, licensed under the SIL Open Font License 1.1.
-https://github.com/lxgw/LxgwWenkaiTC

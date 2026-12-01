@@ -427,8 +427,8 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
   transform: translateX(calc(var(--i) * -12px)) rotateY(-16deg) rotateZ(calc(-4deg + var(--i) * 7deg)); z-index: calc(3 - var(--i)); }
 .thumbs.cert:hover img { transform: translateX(calc(var(--i) * -22px)) rotateZ(calc(-3deg + var(--i) * 9deg)) translateY(-3px) scale(1.12); }
 
-/* Chinese name above the English name, with ㄋㄧㄚ beside it (LXGW WenKai TC subset, OFL) */
-@font-face { font-family: 'NameZh'; src: url('/fonts/name-zh.woff2') format('woff2'); font-display: swap; }
+/* Chinese name above the English name, with ㄋㄧㄚ beside it (辰宇落雁體 subset, OFL) */
+@font-face { font-family: 'NameZh'; src: url('/fonts/name-zh.woff2?v=5') format('woff2'); font-display: swap; }
 .hero-zh { font-family: 'NameZh', "Kaiti TC", "BiauKai", "DFKai-SB", serif; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.1; letter-spacing: 0.12em; color: var(--text); margin: 0.6rem 0 0.25rem; display: flex; align-items: baseline; gap: 0.55em; }
 .hero-bpmf { font-size: 0.86em; letter-spacing: 0.08em; color: var(--accent); }
 
@@ -439,3 +439,5 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
 .kind-tag.project { background: rgba(255, 255, 255, .92); color: #2b438d; border: 1px solid rgba(43,67,141,.25); }
 .kind-tag.inline { position: static; display: inline-block; margin-right: 0.7rem; font-size: 0.76rem; padding: 0.22rem 0.7rem; box-shadow: none; vertical-align: middle; letter-spacing: 0.06em; }
 .thumbs.cert.wide { width: 72px; height: 30px; } .thumbs.cert.wide img { width: 72px; height: 30px; }
+/* 辰宇落雁體 is a thin pen hand; a little larger and a hairline stroke keep it legible */
+.hero-zh { font-size: clamp(3rem, 5.2vw, 4.3rem); letter-spacing: 0.06em; line-height: 1; margin: 0.4rem 0 0.1rem; -webkit-text-stroke: 0.5px currentColor; }
