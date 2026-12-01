@@ -493,10 +493,11 @@ a.side-photo:hover img { transform: scale(1.04); }
 .side-cert { position: absolute; left: 0; bottom: 0; z-index: 2; }
 .side-cert .thumbs.cert.wide, .side-cert .thumbs.cert.wide img { width: 190px; height: 134px; }
 /* the certificate laid over the one she is holding in the photo */
-.side-card.atcc { width: 470px; padding: 0; }
+/* same photo height as the club card (436px wide at 1114:627 ≈ 245px) */
+.side-card.atcc { width: 257px; padding: 0; }
 .side-card.atcc .side-photo { aspect-ratio: 1600 / 1525; }
-.held-cert { position: absolute; z-index: 2; left: 193px; top: 269px; width: 112px; transform: rotate(-13deg); }
-@media (max-width: 860px) { .side-card.atcc { width: 470px; max-width: 100%; } }
+.held-cert { position: absolute; z-index: 2; left: 41.1%; top: 60%; width: 23.8%; transform: rotate(-13deg); }
+
 .held-cert .thumbs.cert, .held-cert .thumbs.cert img { width: 100%; height: auto; aspect-ratio: 1338 / 1920; }
 .held-cert .thumbs.cert img { transform: none; }
 @media (max-width: 860px) { .side-card { width: min(360px, 100%); } }
@@ -508,3 +509,6 @@ a.side-photo:hover img { transform: scale(1.04); }
 .bleed-row.scroll { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; overscroll-behavior-x: contain; }
 .bleed-row.scroll figure { flex: 0 0 auto; height: calc((100vw - 16px) / 3.525); }
 @media (max-width: 760px) { .bleed-row.scroll figure { height: 420px; } }
+.side-pair { display: flex; gap: 12px; align-items: flex-start; }
+.side-photo.team { height: 245px; aspect-ratio: 4 / 3; flex: 0 0 auto; }
+@media (max-width: 860px) { .side-pair { flex-wrap: wrap; } }
