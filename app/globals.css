@@ -497,3 +497,7 @@ a.side-photo:hover img { transform: scale(1.04); }
 .held-cert .thumbs.cert, .held-cert .thumbs.cert img { width: 100%; height: auto; aspect-ratio: 1338 / 1920; }
 .held-cert .thumbs.cert img { transform: none; }
 @media (max-width: 860px) { .side-card { width: min(360px, 100%); } }
+/* the club card shows the whole LinkedIn cover, uncropped */
+.side-card.wide { width: 470px; padding: 0 0 58px 34px; }
+.side-card.wide .side-photo { aspect-ratio: 1114 / 627; }
+@media (max-width: 860px) { .side-card.wide { width: min(470px, 100%); } }

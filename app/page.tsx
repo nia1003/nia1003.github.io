@@ -92,7 +92,7 @@ export default function Home() {
                 <a className="club-link" href="https://www.linkedin.com/pulse/workshop-recapthe-new-ai-era-from-concepts-human-ai-collaboration-kymic/" target="_blank" rel="noopener">Workshop recap ↗</a>
               </div>
             </div>
-            <div className="side-card">
+            <div className="side-card wide">
               <a className="side-photo" href="https://www.linkedin.com/pulse/workshop-recapthe-new-ai-era-from-concepts-human-ai-collaboration-kymic/" target="_blank" rel="noopener" aria-label="Read the club’s workshop recap on LinkedIn">
                 <img src="/evidence/club-linkedin-cover.jpg" alt="Nia teaching the club’s first workshop, from the LinkedIn recap" />
                 <span className="side-tag">Workshop recap on LinkedIn ↗</span>
@@ -137,10 +137,9 @@ export default function Home() {
         </div>
 
         <div className="bleed-row">
-          <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-cheers.mp4" poster="/evidence/atcc-cheers.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Founders sending the team their support" /><figcaption>Founders cheering the team on</figcaption></figure>
-          <figure style={{ flexGrow: 1, aspectRatio: '1 / 1' }}><img style={{ objectPosition: '50% 70%' }} src="/evidence/atcc-team.jpg" alt="Team Sparkool at the ATCC final" /><figcaption>Team Sparkool</figcaption></figure>
-          <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-interviews.mp4" poster="/evidence/atcc-interviews.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Interviews with startup founders on expanding to Japan" /><figcaption>Interviews with startup founders</figcaption></figure>
-          <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-expo.mp4" poster="/evidence/atcc-expo.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="The Gather Town startup expo test run" /><figcaption>Test run: Gather Town startup expo</figcaption></figure>
+          <figure style={{ flexGrow: 1.333, aspectRatio: '4 / 3' }}><video src="/evidence/atcc-cheers.mp4" poster="/evidence/atcc-cheers.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Founders sending the team their support" /><figcaption>Founders cheering the team on</figcaption></figure>
+          <figure style={{ flexGrow: 0.9, aspectRatio: '0.9 / 1' }}><img style={{ objectPosition: '50% 70%' }} src="/evidence/atcc-team.jpg" alt="Team Sparkool at the ATCC final" /><figcaption>Team Sparkool</figcaption></figure>
+          <figure style={{ flexGrow: 1.333, aspectRatio: '4 / 3' }}><video src="/evidence/atcc-interviews.mp4" poster="/evidence/atcc-interviews.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Interviews with startup founders on expanding to Japan" /><figcaption>Interviews with startup founders</figcaption></figure>
         </div>
       </section>
 
