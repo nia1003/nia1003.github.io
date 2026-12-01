@@ -80,11 +80,18 @@ const ALL: Project[] = [
   E & F --> G[Score per task category<br/>Chinese vs English]`,
     results: [
       'Performance depended on both language and task: GPT-4o scored 84% in Traditional Chinese versus 78% in English on multiple-function execution, despite its overall advantage in English.',
-      'MediaTek adopted the benchmark to evaluate Breeze 2 (3B and 8B). The study was published at ROCLING 2024, with me as first author.',
+      'MediaTek Research released the benchmark as the open Function Calling Leaderboard for ZHTW, and the Breeze 2 technical report (arXiv 2501.13921) uses it, citing Lee et al. 2024, as its Traditional Chinese function-calling evaluation for the 3B and 8B models.',
+      'In February 2025 MediaTek announced the open-source release of Breeze 2, with function calling named as one of the three main features of the Llama-Breeze2 models.',
+      'The study was published at ROCLING 2024, with me as first author.',
     ],
     myPart: ['Built the benchmark, ran the evaluation and wrote the paper.'],
     stack: ['Python', 'Hugging Face', 'AST parsing'],
-    links: [{ label: 'Paper (ACL Anthology)', href: 'https://aclanthology.org/2024.rocling-1.26/' }],
+    links: [
+      { label: 'Paper (ACL Anthology)', href: 'https://aclanthology.org/2024.rocling-1.26/' },
+      { label: 'Leaderboard (GitHub)', href: 'https://github.com/mtkresearch/function-calling-leaderboard-for-zhtw' },
+      { label: 'Breeze 2 report', href: 'https://arxiv.org/abs/2501.13921' },
+      { label: 'MediaTek announcement', href: 'https://www.mediatek.com/zh-tw/tek-talk-blogs/%E8%81%AF%E7%99%BC%E5%89%B5%E6%96%B0%E5%9F%BA%E5%9C%B0%E5%85%A8%E9%9D%A2%E9%96%8B%E6%BA%90mediatek-research-breeze-2%E5%A4%9A%E6%A8%A1%E6%85%8B%E5%9F%BA%E7%A4%8E%E6%A8%A1%E5%9E%8B%E7%BE%A4%E5%AF%A6%E7%8F%BE%E7%B9%81%E4%B8%ADai%E5%8A%A9%E7%90%86' },
+    ],
   },
   {
     slug: 'clinai',

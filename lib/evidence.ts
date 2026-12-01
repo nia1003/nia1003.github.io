@@ -326,6 +326,24 @@ export const EVIDENCE: Record<string, Evidence> = {
         title: 'Traditional Chinese vs. English, per model',
         caption: 'Paper Figure 2. Light: Traditional Chinese; dark: English. The gap widens on harder tasks such as parallel-multiple calls, but not everywhere (GPT-4o multiple-exec: 84% vs. 78%).',
       },
+      {
+        kind: 'table',
+        caption: 'Used to evaluate MediaTek Breeze 2: results on the Function Calling Leaderboard for ZHTW, reproduced from the Breeze 2 technical report (arXiv 2501.13921, Table 7). Accuracy in %.',
+        head: ['Model', 'Overall', 'AST simple', 'AST parallel-multiple', 'Exec simple', 'Relevance'],
+        rows: [
+          ['Breeze2 8B', '80', '84', '67', '89', '76'],
+          ['Breeze2 3B', '76', '82', '66', '89', '65'],
+          ['Gorilla OpenFunctions v2 (7B)', '76', '85', '68', '92', '54'],
+          ['GPT-4o-mini', '81', '86', '78', '88', '67'],
+        ],
+        note: 'The report cites the leaderboard as Lee et al. (2024) and concludes that Breeze2 8B is comparable to GPT-4o-mini in Traditional Chinese.',
+      },
+      {
+        kind: 'figure',
+        src: '/evidence/breeze2-press.jpg',
+        title: 'MediaTek’s announcement (Feb 14, 2025)',
+        caption: 'MediaTek Research open-sourced the Breeze 2 models (3B for phones, 8B for PCs), a Taiwanese-accent TTS model and an Android app. Function calling, the capability my benchmark measures, is one of the three headline features. Source: MediaTek blog, linked above.',
+      },
     ],
   },
 
@@ -365,8 +383,45 @@ export const EVIDENCE: Record<string, Evidence> = {
         title: 'The feedback store I built',
         caption: 'Rated Q&A turns are chunked, embedded and written to Qdrant; search returns only answers rated above a threshold.',
       },
+      {
+        kind: 'deck',
+        title: 'Turning hospital leaflets into retrievable text',
+        caption: 'From our team’s system integration report to Academia Sinica (Dec 2024). Leaflet PDFs are parsed with Azure Document Intelligence’s layout model into Markdown, split by headings, and then chunked. Chunking was refined from 500 characters with no overlap to 1,000 with 200 overlap, so neighbouring chunks keep their context.',
+        slides: [
+          { src: '/evidence/taide-azure-layout.jpg', caption: 'Azure Document Intelligence Studio: a hospital patient leaflet parsed by the layout model, with the Markdown output on the right.' },
+          { src: '/evidence/taide-chunk-output.jpg', caption: 'The parsed leaflet split into chunks with page and header metadata, ready for embedding into Chroma.' },
+          { src: '/evidence/taide-feedback-loop.jpg', caption: 'Planned loop: queries and answers from ask_with_prompt.py are logged to feedback_log.json; once enough rated pairs are collected they are used to train TAIDE (RLHF).' },
+        ],
+      },
     ],
     results: [
+      {
+        kind: 'deck',
+        title: 'The chatbot answering patient questions',
+        caption: 'Test cases from the report: patients’ questions after breast-cancer surgery and during chemotherapy, answered by TAIDE from the retrieved leaflet passages (Streamlit interface).',
+        slides: [
+          { src: '/evidence/taide-qa-1.jpg', caption: 'The surgical drain is blocked and the insertion site is red: what should I do?' },
+          { src: '/evidence/taide-qa-2.jpg', caption: 'After surgery my breast feels hard and tight: what should I do?' },
+          { src: '/evidence/taide-qa-3.jpg', caption: 'After breast-cancer surgery, can I eat sesame-oil chicken, mutton stew or ginger duck?' },
+          { src: '/evidence/taide-qa-4.jpg', caption: 'How should I handle diarrhoea after chemotherapy?' },
+          { src: '/evidence/taide-qa-5.jpg', caption: 'How do I deal with poor appetite during chemotherapy?' },
+          { src: '/evidence/taide-qa-6.jpg', caption: 'I feel very tired after chemotherapy: what should I do?' },
+        ],
+      },
+      {
+        kind: 'table',
+        caption: 'Feedback from case managers at Taichung Veterans General Hospital after the demo on Nov 19, 2024 (summarized from the report).',
+        head: ['Area', 'What the case managers asked for'],
+        rows: [
+          ['Accuracy', 'Answer only from the leaflets; if unsure, say “I don’t know” and refer the patient to the right unit'],
+          ['Knowledge base', 'Expand it, update it yearly, and draw on more roles (ward nurses, anaesthesia nurses, recovery specialists)'],
+          ['Terminology', 'Keep medical terms such as “radiation therapy” as one concept; suggest corrections for misspelled names'],
+          ['Conversation', 'Follow multi-turn context (e.g. “Can I eat fish?” after “eat high-protein food”)'],
+          ['Usability', 'Fast interface, adjustable font size for older patients, a quick-help guide, voice input'],
+          ['Scope', 'Avoid questions that depend on changing policy, such as insurance coverage or eligibility for specific surgery'],
+        ],
+        note: 'The request to let staff rate answers and feed them back to the model is what the rated feedback store (Method) addresses.',
+      },
       {
         kind: 'figure',
         src: '/evidence/taide-mmr-vs-cosine.jpg',
