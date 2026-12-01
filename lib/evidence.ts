@@ -5,7 +5,8 @@ export type EvPhones = { kind: 'phones'; items: { src: string; caption: string }
 export type EvVideo = { kind: 'video'; id: string; caption: string }
 export type EvGallery = { kind: 'gallery'; title?: string; caption?: string; items: { src: string; caption: string }[] }
 export type EvDeck = { kind: 'deck'; half?: boolean; title?: string; caption?: string; slides: { src: string; caption: string }[] }
-export type EvBlock = EvTable | EvFigure | EvPhones | EvVideo | EvGallery | EvDeck
+export type EvClip = { kind: 'clip'; src: string; poster: string; title?: string; caption: string; half?: boolean }
+export type EvBlock = EvTable | EvFigure | EvPhones | EvVideo | EvGallery | EvDeck | EvClip
 export type Evidence = { question?: EvBlock[]; method?: EvBlock[]; results?: EvBlock[] }
 
 export const EVIDENCE: Record<string, Evidence> = {
@@ -280,12 +281,21 @@ export const EVIDENCE: Record<string, Evidence> = {
   },
 
   'taide-case-manager': {
+    question: [
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/taide-title.jpg',
+        title: 'The project',
+        caption: 'Title slide of the project briefing by Dr. Chiu-Han Hsiao, Academia Sinica CITI (March 2025): advanced applications of the TAIDE trustworthy generative-AI dialogue engine in medical health education.',
+      },
+    ],
     method: [
       {
         kind: 'figure',
-        src: '/evidence/taide-architecture.png',
-        title: 'Full system',
-        caption: 'Knowledge base (top): patient-education PDFs are chunked by sentence, embedded with mistral-embed and stored in Qdrant with metadata. Q&A (bottom): a staff question is answered from retrieved passages with a Traditional Chinese prompt, and the rated answer is logged.',
+        src: '/evidence/taide-schedule.jpg',
+        title: 'System flow and 2025 plan',
+        caption: 'Official system flow from Dr. Hsiao’s lab: user input → data retrieval (embeddings, vector store) over external reference data → prompt injection → TAIDE → output. Boxes show the 2025 plan: traditional Chinese medicine data, algorithm optimization, a mobile app with end-to-end encryption, RLHF, speech-to-text and field validation. My work was in the retrieval stage.',
       },
       {
         kind: 'figure',
@@ -452,6 +462,14 @@ export const EVIDENCE: Record<string, Evidence> = {
       },
     ],
     method: [
+      {
+        kind: 'clip',
+        half: true,
+        src: '/evidence/clin-product.mp4',
+        poster: '/evidence/clin-product.jpg',
+        title: 'Product video',
+        caption: 'The team’s product animation: read your screening report, get a personal plan and timely reminders, all in one chat.',
+      },
       {
         kind: 'deck',
         half: true,

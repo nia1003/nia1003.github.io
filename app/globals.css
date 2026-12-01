@@ -364,3 +364,5 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
 .detail-head:has(.phone-demos) { grid-template-columns: 1fr 1fr; }
 @media (max-width: 860px) { .detail-head:has(.phone-demos) { grid-template-columns: 1fr; } }
 .ev-table th.tl, .ev-table td.tl { text-align: left; white-space: normal; }
+.ev-clip { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); background: #000; }
+.phone-demos:has(.phone:only-child) .phone { width: 58%; max-width: 250px; }

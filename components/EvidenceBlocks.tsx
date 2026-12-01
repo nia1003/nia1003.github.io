@@ -30,6 +30,14 @@ export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
               <figcaption>{b.caption}</figcaption>
             </figure>
           )
+        if (b.kind === 'clip')
+          return (
+            <figure key={i} className={b.half ? 'ev-fig half' : 'ev-fig'}>
+              {b.title && <div className="ev-title">{b.title}</div>}
+              <video className="ev-clip" src={b.src} poster={b.poster} controls muted loop playsInline preload="metadata" />
+              <figcaption>{b.caption}</figcaption>
+            </figure>
+          )
         if (b.kind === 'deck')
           return (
             <div key={i} className={b.half ? 'ev-deck half' : 'ev-deck'}>
