@@ -655,6 +655,7 @@ export const EVIDENCE: Record<string, Evidence> = {
       },
       {
         kind: 'deck',
+        half: true,
         title: 'D-Day exhibition and the team',
         caption: 'The ClinAI poster at the NTU Creativity and Entrepreneurship Program D-Day, with visitors’ sticky-note feedback, and the team.',
         slides: [
@@ -664,6 +665,13 @@ export const EVIDENCE: Record<string, Evidence> = {
           { src: '/evidence/clin-dday-2.jpg', caption: 'The exhibition floor.' },
           { src: '/evidence/clin-team.jpg', caption: 'The ClinAI team.' },
         ],
+      },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/cert-cep-merit.jpg',
+        title: 'Certificate of Merit, NTU Creativity and Entrepreneurship Program',
+        caption: 'Merit award for the ClinAI final presentation, academic year 2023–24, signed by the program director (4 June 2024).',
       },
     ],
   },
