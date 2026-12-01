@@ -427,9 +427,10 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
   transform: translateX(calc(var(--i) * -12px)) rotateY(-16deg) rotateZ(calc(-4deg + var(--i) * 7deg)); z-index: calc(3 - var(--i)); }
 .thumbs.cert:hover img { transform: translateX(calc(var(--i) * -22px)) rotateZ(calc(-3deg + var(--i) * 9deg)) translateY(-3px) scale(1.12); }
 
-/* Chinese name above the English name, with ㄋㄧㄚ beside it */
-.hero-zh { font-family: "Songti TC", "Noto Serif TC", "PMingLiU", "Songti SC", serif; font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: 0.18em; color: var(--text); margin: 0.6rem 0 0.2rem; display: flex; align-items: baseline; gap: 0.7rem; }
-.hero-bpmf { font-size: 0.5em; letter-spacing: 0.12em; color: var(--accent); padding: 0.1em 0.5em; border: 1px solid var(--line); border-radius: 999px; background: var(--pink-soft); }
+/* Chinese name above the English name, with ㄋㄧㄚ beside it (LXGW WenKai TC subset, OFL) */
+@font-face { font-family: 'NameZh'; src: url('/fonts/name-zh.woff2') format('woff2'); font-display: swap; }
+.hero-zh { font-family: 'NameZh', "Kaiti TC", "BiauKai", "DFKai-SB", serif; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.1; letter-spacing: 0.12em; color: var(--text); margin: 0.6rem 0 0.25rem; display: flex; align-items: baseline; gap: 0.55em; }
+.hero-bpmf { font-size: 0.86em; letter-spacing: 0.08em; color: var(--accent); }
 
 /* Research / Project tag */
 .slide-cover-wrap { position: relative; }
