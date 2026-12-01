@@ -5,6 +5,7 @@ import Nav from '@/components/Nav'
 import Mermaid from '@/components/Mermaid'
 import Cover from '@/components/Cover'
 import DemoVideo from '@/components/DemoVideo'
+import PhoneDemos from '@/components/PhoneDemos'
 import { PROJECTS } from '@/lib/content'
 import { EVIDENCE } from '@/lib/evidence'
 import EvidenceBlocks from '@/components/EvidenceBlocks'
@@ -53,7 +54,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
           </div>
-          {p.video ? <DemoVideo id={p.video.id} captions={p.video.captions} title={`${p.name} demo`} /> : <Cover p={p} className="detail-cover" />}
+          {p.phones ? <PhoneDemos phones={p.phones} /> : p.video ? <DemoVideo id={p.video.id} captions={p.video.captions} title={`${p.name} demo`} /> : <Cover p={p} className="detail-cover" />}
         </div>
 
         <section className="block">

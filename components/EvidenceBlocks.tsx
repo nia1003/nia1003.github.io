@@ -6,19 +6,22 @@ export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
   return (
     <div className="ev-grid">
       {blocks.map((b, i) => {
-        if (b.kind === 'table')
+        if (b.kind === 'table') {
+          const num = (c: string) => /^[\s\d.,%–\-~/×()+<>≤≥$]*$|^\d/.test(c) || c === '—'
+          const textCol = b.head.map((_, j) => j > 0 && !b.rows.every(r => num(r[j] ?? '')))
           return (
             <figure key={i} className={b.half ? 'ev-table half' : 'ev-table'}>
               <figcaption>{b.caption}</figcaption>
               <div className="ev-scroll">
                 <table>
-                  <thead><tr>{b.head.map(h => <th key={h}>{h}</th>)}</tr></thead>
-                  <tbody>{b.rows.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+                  <thead><tr>{b.head.map((h, j) => <th key={h} className={textCol[j] ? 'tl' : undefined}>{h}</th>)}</tr></thead>
+                  <tbody>{b.rows.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j} className={textCol[j] ? 'tl' : undefined}>{c}</td>)}</tr>)}</tbody>
                 </table>
               </div>
               {b.note && <p className="ev-note">{b.note}</p>}
             </figure>
           )
+        }
         if (b.kind === 'figure')
           return (
             <figure key={i} className={b.half ? 'ev-fig half' : 'ev-fig'}>

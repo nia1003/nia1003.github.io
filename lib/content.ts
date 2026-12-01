@@ -24,6 +24,7 @@ export type Project = {
   stack: string[]
   links: { label: string; href: string }[]
   video?: { id: string; captions?: string }
+  phones?: { src: string; poster: string; label: string }[]
 }
 
 export const PROFILE = {
@@ -359,39 +360,48 @@ const ALL: Project[] = [
     slug: 'foco',
     start: '2026-02-01',
     tone: ['#474d66', '#1b1d2a'],
-    question: 'Focus timers are easy to start and easy to abandon.',
+    question: 'Focus timers count minutes, but not why focus broke. Can an app measure that and turn it into advice people use?',
     name: 'FOCO',
+    zh: 'Focus Companion',
     repo: 'foco-app',
     org: 'National Taiwan University · team project',
     period: 'Spring 2026',
-    role: 'Team member',
+    role: 'Team member (team of six)',
     cover: '/covers/foco.jpg',
+    phones: [
+      { src: '/evidence/foco-demo-session.mp4', poster: '/evidence/foco-demo-session.jpg', label: 'Pet, focus session, reflection' },
+      { src: '/evidence/foco-demo-stats.mp4', poster: '/evidence/foco-demo-stats.jpg', label: 'Tasks, stats, focus style' },
+    ],
     tagline:
-      'A focus-companion mobile app where a virtual pet grows as you complete focus sessions, with reflection prompts and a working-style summary.',
-    tags: ['Mobile app', 'Full stack'],
+      'A focus-companion app that records how each session actually went (pauses, app switches, a short reflection), turns it into a personal focus style, and grows a pet as you focus.',
+    tags: [],
     metrics: [
-      { value: 'Distractions tracked', label: 'pauses and app switches recorded per session' },
-      { value: 'Personal length', label: 'recommends the session length that works best for you' },
+      { value: '4.27 / 5', label: 'overall satisfaction in a user survey (N = 11)' },
+      { value: 'SUS 69', label: 'usability score from a 5-person think-aloud test (benchmark 68)' },
     ],
     problem:
-      'FOCO turns "getting things done" into a game: each completed session grows a virtual pet, and the app shows people how they actually work, including what distracts them and which session length suits them.',
+      'Students and young workers lose focus to their phones: one notification and the study session is over. Timer apps count minutes but cannot tell you how often you were distracted, for how long, or which way of working suits you, because nothing objective is recorded.',
     approach: [
-      'Each timed session earns XP and levels up a 3D pet rendered with Three.js.',
-      'The app records pauses and app switches during a session and asks for a short reflection afterwards.',
-      'A Supabase edge function scores each session and updates XP; a read model aggregates focus time, common distractions and a recommended session length.',
+      'Tasks and focus sessions: the timer records pauses, leaving the app and actual focus time, not just the planned length.',
+      'Micro-reflection after each session: completion, mood and distraction tags, kept short so people actually fill it in.',
+      'Stats and focus style: daily and weekly history, task breakdown, a monthly calendar, and one of four focus types with distraction tips for that type.',
+      'Motivation: a pet that gains XP and evolves from Lv.1 to Lv.5, shareable focus cards, and a live study room built on Supabase Realtime Presence.',
+      'Built with Expo / React Native and Supabase (Postgres, Edge Functions, Auth, row-level security); a pet chatbot uses the Claude API. Developed test-first: 14 test suites.',
     ],
     diagram: `flowchart LR
-  U[Focus timer] --> T[Pause + app-switch<br/>tracking]
-  T --> Rf[Reflection]
-  Rf --> E[Supabase edge function<br/>score + XP]
-  E --> DB[(Postgres<br/>sessions)]
-  DB --> P[Pet levels up]
-  DB --> S[Stats: distractions,<br/>best session length]`,
+  T[Task + timer] --> M[Session monitoring<br/>pauses · app switches]
+  M --> R[Micro-reflection<br/>completion · mood · distraction tags]
+  R --> E[Supabase edge function<br/>score + XP]
+  E --> DB[(Postgres)]
+  DB --> P[Pet levels up<br/>focus card]
+  DB --> S[Stats + focus style<br/>personal tips]`,
     results: [
-      'Type checks and EAS builds run in GitHub Actions; scoring is tested at the service contract.',
+      'Survey (N = 11): 4.27 / 5 overall satisfaction; 91% found the focus-style diagnosis accurate or partly accurate; 82% understood their session better after reflecting; 45% had already changed how they work based on the tips.',
+      'Usability test (5 users, think-aloud, 5 tasks): mean SUS 69, just above the 68 benchmark, with a wide spread (57.5–80).',
+      'The test found three problems (low confidence when operating, moderate reasons to return, too many features at once for new users). Fixed so far: haptic feedback, an optional reflection with a clear skip, a gentler tone, and keyboard and layout bugs; next: a tutorial, a weekly report and a leave-app reminder.',
     ],
-    myPart: ['Contributed to the app as part of the team; a data-structures analysis of the design is in dsap_final.'],
-    stack: ['TypeScript', 'React Native', 'Expo', 'Supabase', 'Three.js'],
+    myPart: ['Built and iterated on the app as one of six team members, including fixes from the usability test.'],
+    stack: ['TypeScript', 'React Native', 'Expo', 'Supabase', 'Claude API'],
     links: [
       { label: 'Repository', href: 'https://github.com/nia1003/foco-app' },
       { label: 'Design analysis', href: 'https://github.com/nia1003/dsap_final' },

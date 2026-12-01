@@ -353,24 +353,86 @@ export const EVIDENCE: Record<string, Evidence> = {
   },
 
   foco: {
+    question: [
+      {
+        kind: 'deck',
+        half: true,
+        title: 'The problem',
+        caption: 'From the team’s Milestone 3 deck: phone distractions, focus that cannot be measured, and no objective record to adjust by.',
+        slides: [
+          { src: '/evidence/foco-s-problem.jpg', caption: 'Background: three problems, the target users (students and workers aged 18–35) and the value proposition.' },
+        ],
+      },
+    ],
     method: [
       {
-        kind: 'phones',
-        items: [
-          { src: '/evidence/foco-task.jpg', caption: 'Planning a task' },
-          { src: '/evidence/foco-missions.jpg', caption: 'Missions that earn XP' },
-          { src: '/evidence/foco-profile.jpg', caption: 'Profile and pet level' },
+        kind: 'deck',
+        half: true,
+        title: 'Features and architecture',
+        caption: 'Five slides: tasks and session monitoring, stats and focus types, the live study room, the pet, and the system architecture.',
+        slides: [
+          { src: '/evidence/foco-s-task.jpg', caption: 'Tasks and focus: the timer records pauses, leaving the app and actual focus time.' },
+          { src: '/evidence/foco-s-stats.jpg', caption: 'Stats: totals, daily and weekly history, breakdown by task, ranking, a monthly calendar, and four focus types with tailored tips.' },
+          { src: '/evidence/foco-s-room.jpg', caption: 'Study room: see who else is focusing right now, built on Supabase Realtime Presence with no stored history.' },
+          { src: '/evidence/foco-s-pet.jpg', caption: 'Pet and focus card: focus turns into XP, the pet evolves from Lv.1 to Lv.5, and sessions become shareable cards.' },
+          { src: '/evidence/foco-s-arch.jpg', caption: 'Architecture: Expo / React Native frontend; Supabase Postgres, Edge Functions, Auth, Realtime and row-level security; Claude API pet chatbot and focus-style analysis.' },
+        ],
+      },
+      {
+        kind: 'table',
+        half: true,
+        caption: 'Test-first development: 14 test suites in six groups.',
+        head: ['Group', 'What is tested'],
+        rows: [
+          ['Backend · API contracts', 'Session service, session-complete contract, session tracking'],
+          ['Stores · Auth', 'App stores, auth profile'],
+          ['Analytics', 'Focus personality, focus-tracking read model'],
+          ['UI · Timer', 'Components, theme, timer pause'],
+          ['Reflection', 'Reflection submit flow'],
         ],
       },
     ],
     results: [
       {
-        kind: 'phones',
-        items: [
-          { src: '/evidence/foco-focus.jpg', caption: 'Focus session' },
-          { src: '/evidence/foco-analysis.jpg', caption: 'Weekly stats and top distractions' },
-          { src: '/evidence/foco-pet.jpg', caption: 'Choosing a pet' },
+        kind: 'table',
+        half: true,
+        caption: 'User survey (N = 11, university students aged 20–25).',
+        head: ['Measure', 'Result'],
+        rows: [
+          ['Overall satisfaction', '4.27 / 5'],
+          ['Focus-style diagnosis accurate or partly accurate', '91%'],
+          ['Understood the session better after reflecting', '82%'],
+          ['Already changed how they work from the tips', '45%'],
         ],
+        note: '10 questions (8 multiple choice, 2 open), shared on social media and among friends.',
+      },
+      {
+        kind: 'table',
+        half: true,
+        caption: 'Usability test: System Usability Scale (5 users, think-aloud, 5 tasks).',
+        head: ['User', 'SUS'],
+        rows: [
+          ['User 1', '62.5'],
+          ['User 2', '75'],
+          ['User 3', '57.5'],
+          ['User 4', '80'],
+          ['User 5', '70'],
+          ['Mean (benchmark 68)', '69'],
+        ],
+        note: 'Tasks: first use, pause and resume, reflection and reward, pet interaction, reviewing stats. Five users find about 85% of usability problems (Nielsen).',
+      },
+      {
+        kind: 'table',
+        caption: 'After the tests: what was fixed, and what is planned.',
+        head: ['Fixed from user reports', 'Planned next'],
+        rows: [
+          ['Haptic feedback on buttons', 'Tutorial for first use'],
+          ['Reflection made optional, with a clear skip', 'Pet emotional feedback'],
+          ['Gentler, encouraging tone in the app', 'Basic weekly report'],
+          ['Keyboard dismiss on the timer; task form no longer hidden by the keyboard', 'Reminder when leaving the app'],
+          ['Debounced pet swipe on the home screen', 'Pet evolution, social features, low-pressure mode'],
+        ],
+        note: 'The test showed three problems: users understood screens but were unsure their actions worked, reasons to come back were moderate, and many features at once weighed on new users.',
       },
     ],
   },
