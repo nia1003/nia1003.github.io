@@ -414,18 +414,16 @@ export const EVIDENCE: Record<string, Evidence> = {
     ],
     results: [
       {
-        kind: 'figure',
-        half: true,
-        src: '/evidence/ipb-award.jpg',
-        title: 'Silver Medal, Coding101 2024',
-        caption: 'The team receiving the Silver Medal (NT$20,000) at Coding101, March 2024.',
-      },
-      {
-        kind: 'figure',
-        half: true,
-        src: '/evidence/ipb-demo.jpg',
-        title: 'Live demo',
-        caption: 'Demonstrating the pillbox and the app at the Coding101 exhibition.',
+        kind: 'deck',
+        title: 'At Coding101, March 2024',
+        caption: 'The working pillbox, MedApp and the team’s poster at the exhibition, and the award ceremony.',
+        slides: [
+          { src: '/evidence/ipb-booth-demo.jpg', caption: 'The exhibition table: the pillbox on the left, MedApp running on the laptop, the project deck on the tablet.' },
+          { src: '/evidence/ipb-booth.jpg', caption: 'The booth with the project poster: smart pillbox, AI voice assistant and MedApp.' },
+          { src: '/evidence/ipb-demo.jpg', caption: 'Demonstrating the pillbox and the app to visitors.' },
+          { src: '/evidence/ipb-award.jpg', caption: 'The team receiving the Silver Medal (NT$20,000).' },
+          { src: '/evidence/ipb-popularity-board.jpg', caption: 'The Popularity Award, voted by visitors.' },
+        ],
       },
       {
         kind: 'figure',
@@ -552,6 +550,16 @@ export const EVIDENCE: Record<string, Evidence> = {
     method: [
       {
         kind: 'deck',
+        title: 'Partner clinic: Kangde Clinic, Hsinchu',
+        caption: 'A family-medicine clinic that offers health screening and report consultations; the team worked with it to learn which questions patients actually ask about their reports.',
+        slides: [
+          { src: '/evidence/clin-kangde-1.jpg', caption: 'Kangde Clinic (康德診所), a family clinic in Hsinchu that offers screening-report follow-up consultations.' },
+          { src: '/evidence/clin-kangde-2.jpg', caption: 'The clinic front, listing its screening and follow-up services.' },
+          { src: '/evidence/clin-kangde-app.jpg', caption: 'The clinic’s own patient app.' },
+        ],
+      },
+      {
+        kind: 'deck',
         half: true,
         title: 'Product design',
         caption: 'The chatbot flow on Breeze-7B and the three main app screens.',
@@ -578,6 +586,30 @@ export const EVIDENCE: Record<string, Evidence> = {
         kind: 'phones',
         half: true,
         items: [{ src: '/evidence/clin-chat-demo.mp4', caption: 'MVP: a real conversation with the ClinAI chatbot (screen recording)' }],
+      },
+      {
+        kind: 'figure',
+        half: true,
+        src: '/evidence/clin-ntue-award.jpg',
+        title: '2024 NTUE Innovation & Entrepreneurship Competition',
+        caption: 'Receiving the team’s prize (NT$20,000) at National Taipei University of Education, 25 May 2024.',
+      },
+      {
+        kind: 'phones',
+        half: true,
+        items: [{ src: '/evidence/clin-ntue-award.mp4', caption: 'At the award ceremony' }],
+      },
+      {
+        kind: 'deck',
+        title: 'D-Day exhibition and the team',
+        caption: 'The ClinAI poster at the NTU Creativity and Entrepreneurship Program D-Day, with visitors’ sticky-note feedback, and the team.',
+        slides: [
+          { src: '/evidence/clin-dday-1.jpg', caption: 'The ClinAI poster at D-Day (spring 2024), with sticky notes from visitors: “Better than ChatGPT”, “health-report analysis”, “LINE AI bot”, “personalized advice”.' },
+          { src: '/evidence/clin-dday-me-1.jpg', caption: 'With the poster at the exhibition.' },
+          { src: '/evidence/clin-dday-me-2.jpg', caption: 'Presenting ClinAI to visitors.' },
+          { src: '/evidence/clin-dday-2.jpg', caption: 'The exhibition floor.' },
+          { src: '/evidence/clin-team.jpg', caption: 'The ClinAI team.' },
+        ],
       },
     ],
   },

@@ -524,7 +524,12 @@ export const EXPERIENCE: Role[] = [
 export type Award = { what: string; when: string; wide?: boolean; certs?: { thumb: string; full: string; caption: string }[] }
 
 export const AWARDS: Award[] = [
-  { what: 'Second Place, NTUE Entrepreneurship Competition (ClinAI)', when: 'May 2024' },
+  {
+    what: 'Second Place, NTUE Entrepreneurship Competition (ClinAI)',
+    when: 'May 2024',
+    wide: true,
+    certs: [{ thumb: '/evidence/cert-ntue-sm.jpg', full: '/evidence/clin-ntue-award.jpg', caption: '2024 NTUE Innovation & Entrepreneurship Competition: receiving the prize (NT$20,000), 25 May 2024.' }],
+  },
   {
     what: 'Silver Medal and Popularity Award, Coding101 (IPB)',
     when: 'Mar 2024',

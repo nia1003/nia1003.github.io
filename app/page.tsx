@@ -1,6 +1,7 @@
 import Nav from '@/components/Nav'
 import ProjectSlider from '@/components/ProjectSlider'
 import ThumbViewer from '@/components/ThumbViewer'
+import DeckStrip from '@/components/DeckStrip'
 import { AWARDS, PROFILE, PROJECTS, PUBLICATIONS, SKILLS } from '@/lib/content'
 
 export default function Home() {
@@ -66,6 +67,21 @@ export default function Home() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section id="life" className="wrap section">
+        <div className="section-head">
+          <div className="kicker">Beyond research</div>
+          <h2>Teaching and community</h2>
+        </div>
+        <DeckStrip
+          title="Leading an NTU AI Club session"
+          caption="Introducing the club’s competition team: what it does, how to pick a project, and the entrepreneurship projects members can join."
+          slides={[
+            { src: '/evidence/life-teaching-2.jpg', caption: 'Leading a session for the NTU AI Club competition team.' },
+            { src: '/evidence/life-teaching-1.jpg', caption: 'Explaining how members choose projects and join entrepreneurship programs.' },
+          ]}
+        />
       </section>
 
       <section id="awards" className="wrap section two-col plain">
