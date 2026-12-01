@@ -485,3 +485,5 @@ body { overflow-x: clip; }
 .comp-sub { color: var(--text-2); font-size: 0.92rem; margin: 0 0 0.8rem; }
 .comp-text ul { padding-left: 1.1rem; }
 .comp-text li { margin-bottom: 0.4rem; }
+.bleed-row + .bleed-row { margin-top: 4px; }
+.bleed-row figure:has(video[controls]) figcaption { top: 0; bottom: auto; padding: 0.8rem 1rem 2rem; background: linear-gradient(rgba(0,0,0,.55), transparent); pointer-events: none; }

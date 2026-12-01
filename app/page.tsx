@@ -126,6 +126,10 @@ export default function Home() {
           <figure style={{ flexGrow: 2.08, aspectRatio: '2.08 / 1' }}><img style={{ objectPosition: '50% 74%' }} src="/evidence/atcc-team.jpg" alt="Team Sparkool at the ATCC final" /><figcaption>Team Sparkool</figcaption></figure>
           <figure style={{ flexGrow: 0.697, aspectRatio: '1338 / 1920' }}><img src="/evidence/cert-atcc-silver.jpg" alt="ATCC second-place certificate" /><figcaption>Certificate, Taipei City Government track</figcaption></figure>
         </div>
+        <div className="bleed-row">
+          <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-interviews.mp4" poster="/evidence/atcc-interviews.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Interviews with startup founders on expanding to Japan" /><figcaption>Interviews with startup founders</figcaption></figure>
+          <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-expo.mp4" poster="/evidence/atcc-expo.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="The Gather Town startup expo test run" /><figcaption>Test run: Gather Town startup expo</figcaption></figure>
+        </div>
       </section>
 
       <section id="awards" className="wrap section two-col plain">
