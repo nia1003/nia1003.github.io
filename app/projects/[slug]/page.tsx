@@ -54,15 +54,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
           </div>
-          {p.phones ? <PhoneDemos phones={p.phones} /> : p.video ? <DemoVideo id={p.video.id} captions={p.video.captions} title={`${p.name} demo`} /> : <Cover p={p} className="detail-cover" />}
+          {p.hero ? (
+            <figure className="demo-video">
+              <div className="demo-frame"><video src={p.hero.src} poster={p.hero.poster} autoPlay muted loop playsInline controls preload="metadata" /></div>
+              <figcaption className="demo-cap">{p.hero.caption}</figcaption>
+            </figure>
+          ) : p.phones ? <PhoneDemos phones={p.phones} /> : p.video ? <DemoVideo id={p.video.id} captions={p.video.captions} title={`${p.name} demo`} /> : <Cover p={p} className="detail-cover" />}
         </div>
-
-        {p.hero && (
-          <figure className="hero-video">
-            <video src={p.hero.src} poster={p.hero.poster} autoPlay muted loop playsInline controls preload="metadata" />
-            <figcaption>{p.hero.caption}</figcaption>
-          </figure>
-        )}
 
         <section className="block">
           <h2><span className="num">01</span> Research question</h2>
