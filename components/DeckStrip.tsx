@@ -1,7 +1,12 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import SIZE from '@/lib/imgsize.json'
 
 type Slide = { src: string; caption: string }
+
+const sizes = SIZE as Record<string, number[]>
+// reserve each slide's shape before it loads (all slides share one height)
+const ar = (src: string) => { const d = sizes[src]; return d ? { aspectRatio: `${d[0]} / ${d[1]}` } : undefined }
 
 // Slides in one row: drag or swipe to scroll, hover to enlarge, click to open full size.
 export default function DeckStrip({ slides, title, caption }: { slides: Slide[]; title?: string; caption?: string }) {
@@ -72,7 +77,7 @@ export default function DeckStrip({ slides, title, caption }: { slides: Slide[];
         {slides.map((sl, i) => (
           <figure key={sl.src} className="strip-slide">
             <button type="button" onClick={() => { if (!drag.current.moved) setOpen(i) }} aria-label={`Open slide ${i + 1}`}>
-              <img src={sl.src} alt={sl.caption} loading="lazy" draggable={false} />
+              <img src={sl.src} alt={sl.caption} loading="lazy" draggable={false} style={ar(sl.src)} />
             </button>
             <figcaption><span className="strip-i">{i + 1}</span>{sl.caption}</figcaption>
           </figure>

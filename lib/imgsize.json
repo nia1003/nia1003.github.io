@@ -1,0 +1,434 @@
+{
+"/evidence/breeze-radar.png": [
+1600,
+720
+],
+"/evidence/breeze-zh-vs-en.png": [
+1600,
+900
+],
+"/evidence/breeze2-press.jpg": [
+1100,
+800
+],
+"/evidence/cascadeguard-detectors.png": [
+1400,
+612
+],
+"/evidence/cascadeguard-far-frr.png": [
+2000,
+360
+],
+"/evidence/cascadeguard-latency.png": [
+2000,
+360
+],
+"/evidence/cert-atcc-silver-sm.jpg": [
+240,
+344
+],
+"/evidence/cert-atcc-silver.jpg": [
+900,
+1291
+],
+"/evidence/cert-c101-pop-sm.jpg": [
+240,
+377
+],
+"/evidence/cert-c101-silver-sm.jpg": [
+239,
+380
+],
+"/evidence/cert-cep-merit-sm.jpg": [
+260,
+377
+],
+"/evidence/cert-cep-merit.jpg": [
+388,
+563
+],
+"/evidence/cert-deans-list-sm.jpg": [
+240,
+344
+],
+"/evidence/cert-deans-list.jpg": [
+900,
+1289
+],
+"/evidence/cert-ntue-sm.jpg": [
+260,
+195
+],
+"/evidence/cert-tunghai-third-sm.jpg": [
+380,
+116
+],
+"/evidence/cert-tunghai-third.jpg": [
+1600,
+488
+],
+"/evidence/clin-app-plan.jpg": [
+1400,
+788
+],
+"/evidence/clin-app-qa.jpg": [
+1400,
+788
+],
+"/evidence/clin-app-report.jpg": [
+1400,
+788
+],
+"/evidence/clin-chat-demo.jpg": [
+390,
+848
+],
+"/evidence/clin-dday-1.jpg": [
+1050,
+1400
+],
+"/evidence/clin-dday-2.jpg": [
+1050,
+1400
+],
+"/evidence/clin-dday-me-1.jpg": [
+1042,
+1400
+],
+"/evidence/clin-dday-me-2.jpg": [
+1050,
+1400
+],
+"/evidence/clin-flow.jpg": [
+1400,
+788
+],
+"/evidence/clin-kangde-1.jpg": [
+1050,
+1400
+],
+"/evidence/clin-kangde-2.jpg": [
+1050,
+1400
+],
+"/evidence/clin-kangde-app.jpg": [
+647,
+1400
+],
+"/evidence/clin-mvp.jpg": [
+1400,
+788
+],
+"/evidence/clin-ntue-award-poster.jpg": [
+480,
+854
+],
+"/evidence/clin-ntue-award.jpg": [
+1400,
+1050
+],
+"/evidence/clin-product.jpg": [
+1280,
+720
+],
+"/evidence/clin-stat-7min.jpg": [
+1400,
+788
+],
+"/evidence/clin-stat-abnormal.jpg": [
+1400,
+788
+],
+"/evidence/clin-stat-preventive.jpg": [
+1400,
+788
+],
+"/evidence/clin-team.jpg": [
+1400,
+1050
+],
+"/evidence/clin-validation.jpg": [
+1400,
+788
+],
+"/evidence/club-appointment-sm.jpg": [
+260,
+184
+],
+"/evidence/club-appointment.jpg": [
+652,
+461
+],
+"/evidence/club-mixer.jpg": [
+1206,
+1500
+],
+"/evidence/club-officers-intro.jpg": [
+400,
+710
+],
+"/evidence/club-roundtable.jpg": [
+400,
+712
+],
+"/evidence/club-welcome-2026.jpg": [
+1100,
+1375
+],
+"/evidence/club-welcome-party.jpg": [
+400,
+710
+],
+"/evidence/club-workshop-1.jpg": [
+880,
+1100
+],
+"/evidence/club-workshop-2.jpg": [
+880,
+1100
+],
+"/evidence/club-workshop-3.jpg": [
+880,
+1100
+],
+"/evidence/club-workshop-4.jpg": [
+880,
+1100
+],
+"/evidence/club-workshop-5.jpg": [
+880,
+1100
+],
+"/evidence/club-workshop-6.jpg": [
+880,
+1100
+],
+"/evidence/club-workshop-recap.jpg": [
+582,
+715
+],
+"/evidence/club-workshop.jpg": [
+557,
+308
+],
+"/evidence/ep-cm-fixed.png": [
+1800,
+622
+],
+"/evidence/ep-cm-router.png": [
+1800,
+622
+],
+"/evidence/ep-expert-roc.png": [
+1100,
+878
+],
+"/evidence/ep-order-dist.png": [
+1300,
+754
+],
+"/evidence/foco-analysis.jpg": [
+600,
+1191
+],
+"/evidence/foco-demo-session.jpg": [
+390,
+848
+],
+"/evidence/foco-demo-stats.jpg": [
+390,
+848
+],
+"/evidence/foco-focus.jpg": [
+600,
+1191
+],
+"/evidence/foco-missions.jpg": [
+600,
+1191
+],
+"/evidence/foco-pet.jpg": [
+600,
+1224
+],
+"/evidence/foco-profile.jpg": [
+600,
+1232
+],
+"/evidence/foco-s-arch.jpg": [
+1400,
+788
+],
+"/evidence/foco-s-pet.jpg": [
+1400,
+788
+],
+"/evidence/foco-s-problem.jpg": [
+1400,
+788
+],
+"/evidence/foco-s-room.jpg": [
+1400,
+788
+],
+"/evidence/foco-s-stats.jpg": [
+1400,
+788
+],
+"/evidence/foco-s-task.jpg": [
+1400,
+788
+],
+"/evidence/foco-task.jpg": [
+600,
+1169
+],
+"/evidence/ipb-award.jpg": [
+1400,
+934
+],
+"/evidence/ipb-booth-award.jpg": [
+787,
+1400
+],
+"/evidence/ipb-booth-demo.jpg": [
+1400,
+934
+],
+"/evidence/ipb-booth.jpg": [
+1050,
+1400
+],
+"/evidence/ipb-box-bottom.jpg": [
+1400,
+788
+],
+"/evidence/ipb-box-top.jpg": [
+1400,
+788
+],
+"/evidence/ipb-cert-popularity.jpg": [
+892,
+1400
+],
+"/evidence/ipb-cert-silver.jpg": [
+881,
+1400
+],
+"/evidence/ipb-demo.jpg": [
+1400,
+933
+],
+"/evidence/ipb-features.jpg": [
+1400,
+788
+],
+"/evidence/ipb-medapp.jpg": [
+1400,
+788
+],
+"/evidence/ipb-prototype.jpg": [
+1400,
+788
+],
+"/evidence/ipb-why.jpg": [
+1400,
+788
+],
+"/evidence/life-teaching-1.jpg": [
+1050,
+1400
+],
+"/evidence/life-teaching-2.jpg": [
+1400,
+1050
+],
+"/evidence/pub-icassp.jpg": [
+935,
+1210
+],
+"/evidence/pub-rocling.jpg": [
+910,
+1287
+],
+"/evidence/st-correction.png": [
+1760,
+672
+],
+"/evidence/st-depth-gsm8k.png": [
+1400,
+835
+],
+"/evidence/st-depth-musique.png": [
+1400,
+837
+],
+"/evidence/st-misleading.png": [
+1200,
+624
+],
+"/evidence/taide-architecture.png": [
+2000,
+466
+],
+"/evidence/taide-azure-layout.jpg": [
+1400,
+875
+],
+"/evidence/taide-chunk-output.jpg": [
+902,
+1206
+],
+"/evidence/taide-feedback-loop.jpg": [
+1400,
+758
+],
+"/evidence/taide-feedback-store.png": [
+1061,
+286
+],
+"/evidence/taide-mmr-vs-cosine.jpg": [
+1600,
+761
+],
+"/evidence/taide-qa-1.jpg": [
+1400,
+763
+],
+"/evidence/taide-qa-2.jpg": [
+1400,
+758
+],
+"/evidence/taide-qa-3.jpg": [
+1400,
+765
+],
+"/evidence/taide-qa-4.jpg": [
+1400,
+760
+],
+"/evidence/taide-qa-5.jpg": [
+1400,
+758
+],
+"/evidence/taide-qa-6.jpg": [
+1400,
+761
+],
+"/evidence/taide-rag-flow.png": [
+1600,
+1172
+],
+"/evidence/taide-schedule.jpg": [
+1904,
+1438
+],
+"/evidence/taide-title.jpg": [
+2000,
+1128
+],
+"/evidence/taide-twin-title.jpg": [
+1286,
+964
+]
+}

@@ -5,7 +5,8 @@ import DeckStrip from './DeckStrip'
 export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
   if (!blocks?.length) return null
   // pair consecutive half-width blocks; a half block with no partner is centred on its own row
-  const isHalf = (b: EvBlock) => 'half' in b && !!b.half
+  // a series (deck with several slides, gallery) always takes the full row; single items may pair
+  const isHalf = (b: EvBlock) => 'half' in b && !!b.half && !(b.kind === 'deck' && b.slides.length > 1)
   const solo = new Set<number>()
   let pending = -1
   blocks.forEach((b, i) => {
@@ -50,7 +51,7 @@ export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
           )
         if (b.kind === 'deck')
           return (
-            <div key={i} className={b.half ? 'ev-deck in-half' : 'ev-deck'}>
+            <div key={i} className={isHalf(b) ? 'ev-deck in-half' : 'ev-deck'}>
               <DeckStrip slides={b.slides} title={b.title} caption={b.caption} />
             </div>
           )

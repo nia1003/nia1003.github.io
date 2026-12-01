@@ -644,9 +644,14 @@ export const EVIDENCE: Record<string, Evidence> = {
       {
         kind: 'figure',
         half: true,
+        src: '/evidence/cert-cep-merit.jpg',
+        caption: 'Certificate of Merit, NTU Creativity and Entrepreneurship Program: merit award for the ClinAI final presentation, 2023–24 (4 June 2024).',
+      },
+      {
+        kind: 'figure',
+        half: true,
         src: '/evidence/clin-ntue-award.jpg',
-        title: '2024 NTUE Innovation & Entrepreneurship Competition',
-        caption: 'Receiving the team’s prize (NT$20,000) at National Taipei University of Education, 25 May 2024.',
+        caption: '2024 NTUE Innovation & Entrepreneurship Competition: receiving the team’s prize (NT$20,000), 25 May 2024.',
       },
       {
         kind: 'phones',
@@ -665,13 +670,6 @@ export const EVIDENCE: Record<string, Evidence> = {
           { src: '/evidence/clin-dday-2.jpg', caption: 'The exhibition floor.' },
           { src: '/evidence/clin-team.jpg', caption: 'The ClinAI team.' },
         ],
-      },
-      {
-        kind: 'figure',
-        half: true,
-        src: '/evidence/cert-cep-merit.jpg',
-        title: 'Certificate of Merit, NTU Creativity and Entrepreneurship Program',
-        caption: 'Merit award for the ClinAI final presentation, academic year 2023–24, signed by the program director (4 June 2024).',
       },
     ],
   },

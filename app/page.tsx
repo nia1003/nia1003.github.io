@@ -77,7 +77,7 @@ export default function Home() {
 
           <div className="club">
             <div className="club-text">
-              <div className="club-org">NTU AI Club <span lang="zh-Hant">臺大人工智慧應用社</span></div>
+              <div className="club-org">NTUAI Club <span lang="zh-Hant">臺大人工智慧應用社</span></div>
               <ul className="club-roles">
                 <li><span className="mono">2024–2026</span> Executive President</li>
                 <li><span className="mono">2026–2027</span> President</li>
@@ -93,14 +93,14 @@ export default function Home() {
               </div>
             </div>
             <div className="club-cert">
-              <ThumbViewer kind="cert" wide items={[{ thumb: '/evidence/club-appointment-sm.jpg', full: '/evidence/club-appointment.jpg', caption: 'NTU AI Club Certificate of Appointment: Executive President 2024–25 and 2025–26, President 2026–27.' }]} />
+              <ThumbViewer kind="cert" wide items={[{ thumb: '/evidence/club-appointment-sm.jpg', full: '/evidence/club-appointment.jpg', caption: 'NTUAI Club Certificate of Appointment: Executive President 2024–25 and 2025–26, President 2026–27.' }]} />
               <span className="muted small">Certificate of Appointment</span>
             </div>
           </div>
         </div>
 
         <div className="bleed-row">
-          <figure style={{ flexGrow: 0.8 }}><img src="/evidence/club-workshop-1.jpg" alt="Nia teaching an NTU AI Club workshop" /><figcaption>Teaching a workshop</figcaption></figure>
+          <figure style={{ flexGrow: 0.8 }}><img src="/evidence/club-workshop-1.jpg" alt="Nia teaching an NTUAI Club workshop" /><figcaption>Teaching a workshop</figcaption></figure>
           <figure style={{ flexGrow: 0.5625 }}><video src="/evidence/club-officers-intro.mp4" poster="/evidence/club-officers-intro.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Nia introducing the club officers" /><figcaption>Welcome session</figcaption></figure>
           <figure style={{ flexGrow: 0.8 }}><img src="/evidence/club-mixer.jpg" alt="Nia speaking at the club’s end-of-term mixer" /><figcaption>End-of-term mixer</figcaption></figure>
           <figure style={{ flexGrow: 0.8 }}><img src="/evidence/club-welcome-2026.jpg" alt="Nia at the club’s welcome party" /><figcaption>Welcome party</figcaption></figure>

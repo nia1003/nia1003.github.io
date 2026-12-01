@@ -509,7 +509,7 @@ export const EXPERIENCE: Role[] = [
     ],
   },
   {
-    org: 'NTU AI Applications Club',
+    org: 'NTUAI Club',
     place: 'Taipei',
     title: 'Executive Director',
     period: 'Aug 2024 – present',
