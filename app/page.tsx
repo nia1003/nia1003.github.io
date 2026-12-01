@@ -108,27 +108,35 @@ export default function Home() {
         </div>
 
         <div className="wrap comp">
-          <div className="comp-text">
-            <div className="kicker">Competition · Jan–Mar 2024</div>
-            <h3>21st ATCC Business Case Competition <span className="muted">· Silver Medal</span></h3>
-            <p className="comp-sub">Taipei City Government case track · team Sparkool, five NTU students</p>
-            <p>The city asked how Taipei could help its startups go abroad and bring foreign startups to Taipei. Our answer was <strong>Spotlight Cruise</strong>, a competition run with Taipei’s sister city Fukuoka:</p>
-            <ul>
-              <li>Two days in Fukuoka, three days on a cruise ship, two days in Taipei, ending at Meet Taipei.</li>
-              <li>Built on interviews with startup founders and a test run: an online meetup and Gather Town startup expo with founders and mentors.</li>
-              <li>Promoted through cruise-themed MRT carriages with an AR ocean you open from a QR code.</li>
-            </ul>
+          <div className="club">
+            <div className="club-text">
+              <div className="club-org">ATCC Business Case Competition <span lang="zh-Hant">第 21 屆全國大專院校商業個案大賽</span></div>
+              <ul className="club-roles">
+                <li><span className="mono">Mar 2024</span> Silver Medal</li>
+                <li><span className="mono">Track</span> Taipei City Government</li>
+                <li><span className="mono">Team</span> Sparkool</li>
+              </ul>
+              <ul className="club-did">
+                <li>Proposed <strong>Spotlight Cruise</strong>: a startup competition with Taipei’s sister city Fukuoka, two days in Fukuoka, three on a cruise ship and two in Taipei, ending at Meet Taipei.</li>
+                <li>Built it on interviews with startup founders, then tested it with an online meetup and a Gather Town startup expo.</li>
+                <li>Promotion through cruise-themed MRT carriages with an AR ocean opened from a QR code.</li>
+              </ul>
+            </div>
+            <div className="club-cert">
+              <ThumbViewer kind="cert" items={[{ thumb: '/evidence/cert-atcc-silver-sm.jpg', full: '/evidence/cert-atcc-silver.jpg', caption: '21st ATCC National Collegiate Business Case Competition, Taipei City Government case track: Second Place, team Sparkool (6 March 2024).' }]} />
+              <span className="muted small">Certificate · Second Place</span>
+            </div>
           </div>
         </div>
 
         <div className="bleed-row">
           <figure style={{ flexGrow: 0.75, aspectRatio: '3 / 4' }}><img src="/evidence/atcc-award.jpg" alt="Nia with the ATCC second-place certificate" /><figcaption>Second place at the final</figcaption></figure>
-          <figure style={{ flexGrow: 2.08, aspectRatio: '2.08 / 1' }}><img style={{ objectPosition: '50% 74%' }} src="/evidence/atcc-team.jpg" alt="Team Sparkool at the ATCC final" /><figcaption>Team Sparkool</figcaption></figure>
-          <figure style={{ flexGrow: 0.697, aspectRatio: '1338 / 1920' }}><img src="/evidence/cert-atcc-silver.jpg" alt="ATCC second-place certificate" /><figcaption>Certificate, Taipei City Government track</figcaption></figure>
+          <figure style={{ flexGrow: 1, aspectRatio: '1 / 1' }}><img style={{ objectPosition: '50% 70%' }} src="/evidence/atcc-team.jpg" alt="Team Sparkool at the ATCC final" /><figcaption>Team Sparkool</figcaption></figure>
+          <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-interviews.mp4" poster="/evidence/atcc-interviews.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Interviews with startup founders on expanding to Japan" /><figcaption>Interviews with startup founders</figcaption></figure>
         </div>
         <div className="bleed-row">
-          <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-interviews.mp4" poster="/evidence/atcc-interviews.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Interviews with startup founders on expanding to Japan" /><figcaption>Interviews with startup founders</figcaption></figure>
           <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-expo.mp4" poster="/evidence/atcc-expo.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="The Gather Town startup expo test run" /><figcaption>Test run: Gather Town startup expo</figcaption></figure>
+          <figure style={{ flexGrow: 1.778, aspectRatio: '16 / 9' }}><video src="/evidence/atcc-cheers.mp4" poster="/evidence/atcc-cheers.jpg" autoPlay muted loop playsInline controls preload="metadata" aria-label="Founders sending the team their support" /><figcaption>Founders cheering the team on</figcaption></figure>
         </div>
       </section>
 
