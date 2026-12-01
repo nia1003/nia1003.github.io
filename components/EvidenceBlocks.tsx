@@ -60,7 +60,7 @@ export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
           return (
             <div key={i} className="ev-phones">
               {b.items.map(f => (
-                <figure key={f.src}><img src={f.src} alt={f.caption} loading="lazy" /><figcaption>{f.caption}</figcaption></figure>
+                <figure key={f.src}>{f.src.endsWith('.mp4') ? <video src={f.src} autoPlay muted loop playsInline preload="metadata" aria-label={f.caption} /> : <img src={f.src} alt={f.caption} loading="lazy" />}<figcaption>{f.caption}</figcaption></figure>
               ))}
             </div>
           )

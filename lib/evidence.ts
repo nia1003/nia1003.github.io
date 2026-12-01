@@ -512,14 +512,6 @@ export const EVIDENCE: Record<string, Evidence> = {
     ],
     method: [
       {
-        kind: 'clip',
-        half: true,
-        src: '/evidence/clin-product.mp4',
-        poster: '/evidence/clin-product.jpg',
-        title: 'Product video',
-        caption: 'The team’s product animation: read your screening report, get a personal plan and timely reminders, all in one chat.',
-      },
-      {
         kind: 'deck',
         half: true,
         title: 'Product design',
@@ -533,6 +525,10 @@ export const EVIDENCE: Record<string, Evidence> = {
       },
     ],
     results: [
+      {
+        kind: 'phones',
+        items: [{ src: '/evidence/clin-chat-demo.mp4', caption: 'MVP: a real conversation with the ClinAI chatbot (screen recording)' }],
+      },
       {
         kind: 'deck',
         half: true,

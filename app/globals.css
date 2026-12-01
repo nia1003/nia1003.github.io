@@ -366,3 +366,9 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
 .ev-table th.tl, .ev-table td.tl { text-align: left; white-space: normal; }
 .ev-clip { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); background: #000; }
 .phone-demos:has(.phone:only-child) .phone { width: 58%; max-width: 250px; }
+
+/* large centred product video under the project header */
+.hero-video { margin: 1.5rem auto 0.5rem; max-width: 1040px; text-align: center; }
+.hero-video video { width: 100%; display: block; border-radius: 20px; box-shadow: var(--shadow); background: #000; }
+.hero-video figcaption { margin-top: 0.7rem; font-size: 0.9rem; color: var(--text-2); }
+.ev-phones video { width: 100%; border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow); display: block; }

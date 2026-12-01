@@ -25,6 +25,7 @@ export type Project = {
   links: { label: string; href: string }[]
   video?: { id: string; captions?: string }
   phones?: { src: string; poster: string; label: string }[]
+  hero?: { src: string; poster: string; caption: string }
 }
 
 export const PROFILE = {
@@ -93,7 +94,7 @@ const ALL: Project[] = [
     org: 'NTU Creativity and Entrepreneurship Program',
     period: 'Sep 2023 – Jul 2024',
     role: 'Product and development lead',
-    phones: [{ src: '/evidence/clin-chat-demo.mp4', poster: '/evidence/clin-chat-demo.jpg', label: 'MVP: a real conversation with the ClinAI chatbot' }],
+    hero: { src: '/evidence/clin-product.mp4', poster: '/evidence/clin-product.jpg', caption: 'Product video: read your screening report, get a personal plan and timely reminders, all in one chat.' },
     cover: '/covers/clinai.jpg',
     tagline: 'A conversational assistant that explains health-screening results in plain language, answers follow-up questions and sends check-up reminders.',
     tags: [],
