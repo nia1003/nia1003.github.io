@@ -185,6 +185,18 @@ export const EVIDENCE: Record<string, Evidence> = {
   expertpilot: {
     question: [
       {
+        kind: 'table',
+        half: true,
+        caption: 'Four limits of current MoE and cascade routing.',
+        head: ['Problem', 'What goes wrong'],
+        rows: [
+          ['Irrevocable errors', 'An early expert that is confidently wrong ends the chain; later experts never see the input'],
+          ['Expert collapse', 'A few experts take most of the traffic and the rest stay under-trained'],
+          ['Rigid thresholds', 'A single accept/escalate cutoff cannot handle the uncertain middle zone'],
+          ['No global view', 'Routing is decided locally per input, not as a whole path under a budget'],
+        ],
+      },
+      {
         kind: 'figure',
         half: true,
         src: '/evidence/ep-expert-roc.png',
@@ -192,7 +204,44 @@ export const EVIDENCE: Record<string, Evidence> = {
         caption: 'ROC curves of the three binary experts, each specialised in a subset of digits ({0,5,8}, {1,3,7}, {2,4,6,9}): AUC 0.68, 0.59 and 0.64 on the whole test set. Which expert sees an input, and in what order, decides the outcome.',
       },
     ],
+    method: [
+      {
+        kind: 'table',
+        caption: 'Formulation: expert selection as a constrained optimization problem.',
+        head: ['Part', 'Design'],
+        rows: [
+          ['Objective', 'Minimise estimated error propagation along the expert sequence, together with expected error and resource cost'],
+          ['Gating', 'Each expert i has a high threshold αᵢ (accept) and a low threshold βᵢ; inputs in between are passed to the next expert'],
+          ['Solver', 'Dynamic programming over expert sequences, analogous to a multi-constrained knapsack, within a time budget'],
+          ['Decoupling', 'Expert reliability is estimated during training; routing at inference is a deterministic optimisation, so budgets change without retraining'],
+        ],
+      },
+      {
+        kind: 'table',
+        half: true,
+        caption: 'Three experiments.',
+        head: ['Experiment', 'Question'],
+        rows: [
+          ['Cost sensitivity', 'Given different expert costs, does the orchestrator prefer cheaper combinations?'],
+          ['Error-propagation penalty', 'Raising the penalty λ_ep: does EER fall and AUC rise?'],
+          ['Budget sweep', 'Shrinking the total budget: where do feasible solutions run out?'],
+        ],
+      },
+    ],
     results: [
+      {
+        kind: 'table',
+        half: true,
+        caption: 'Key findings from the experiments.',
+        head: ['Finding', 'Evidence'],
+        rows: [
+          ['Best combination', 'ROC-AUC 0.9986, EER 0.0187, found within 2.2 time units'],
+          ['More experts can hurt', 'Expert C alone: EER 0.0253; A + B + C: EER 0.0641'],
+          ['Budget has diminishing returns', 'Budget 1.1 → 2.5: feasible combinations 3 → 15, best AUC almost unchanged'],
+          ['The penalty shapes routing', 'With a higher error penalty the orchestrator avoids high-EER experts such as A'],
+        ],
+        note: 'MNIST testbed. Once the core expert fits in the budget it supplies most of the performance; extra budget mainly adds redundant combinations.',
+      },
       {
         kind: 'table',
         caption: 'Accuracy on the MNIST test set (10,000 images) for a three-expert chain: fixed order vs. learned router.',

@@ -250,8 +250,10 @@ const ALL: Project[] = [
   X1 & X2 & X3 --> Y[Prediction]
   Y -.->|reward, early errors<br/>penalized more| R`,
     results: [
-      '0.9986 ROC-AUC and 1.87% EER on MNIST in a proof of concept with simulated experts.',
-      'Formulated routing as a constrained sequence-optimization problem with dual thresholds and dynamic programming.',
+      'The best expert combination reached 0.9986 ROC-AUC and 1.87% EER on MNIST, found by dynamic programming within a budget of 2.2 time units.',
+      'More experts are not always better: expert C alone had EER 0.0253, but A + B + C rose to 0.0641, because errors propagate along the chain.',
+      'Budget has diminishing returns: from 1.1 to 2.5 units the number of feasible combinations grew from 3 to 15 while the best AUC barely moved.',
+      'The learned router reached 98.9–99.1% accuracy where a fixed expert order reached 38.8–71.6%.',
     ],
     myPart: [
       'Developed the RL router and the error-propagation objective.',
