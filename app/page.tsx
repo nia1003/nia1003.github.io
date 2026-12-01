@@ -74,6 +74,55 @@ export default function Home() {
           <div className="kicker">Beyond research</div>
           <h2>Teaching and community</h2>
         </div>
+
+        <div className="club">
+          <div className="club-text">
+            <div className="club-org">NTU AI Club <span lang="zh-Hant">臺大人工智慧應用社</span></div>
+            <ul className="club-roles">
+              <li><span className="mono">2024–2026</span> Executive President</li>
+              <li><span className="mono">2026–2027</span> President</li>
+            </ul>
+            <ul className="club-did">
+              <li>Built the club’s Discord bot with an AI agent: it sends event notices, counts sign-ups and writes meeting minutes.</li>
+              <li>Coordinate four departments (technology, public relations, events, operations) and plan the year’s schedule.</li>
+              <li>Design and teach AI workshops for members without a technical background.</li>
+              <li>Co-organized a career fair and company visits with partners such as CakeResume.</li>
+            </ul>
+            <div className="club-cert">
+              <ThumbViewer kind="cert" wide items={[{ thumb: '/evidence/club-appointment-sm.jpg', full: '/evidence/club-appointment.jpg', caption: 'NTU AI Club Certificate of Appointment: Executive President 2024–25 and 2025–26, President 2026–27.' }]} />
+              <span className="muted small">Certificate of Appointment</span>
+            </div>
+          </div>
+
+          <a className="club-workshop" href="https://www.linkedin.com/pulse/workshop-recapthe-new-ai-era-from-concepts-human-ai-collaboration-kymic/" target="_blank" rel="noopener">
+            <img src="/evidence/club-workshop.jpg" alt="Nia teaching the NTU AI Club's first workshop" />
+            <div className="club-workshop-body">
+              <div className="kicker">Workshop · Oct 2025</div>
+              <h3>The New AI Era: From Concepts to Human–AI Collaboration</h3>
+              <p>The club’s first workshop of the year, which I taught for members from any department. What I covered:</p>
+              <ul>
+                <li>How AI, machine learning and deep learning relate, and why language models hallucinate.</li>
+                <li>Retrieval-augmented generation (RAG), explained as giving the model a reference book, with a live demo on members’ own PDFs.</li>
+                <li>Prompt engineering: assigning a role, few-shot examples, breaking a task into steps.</li>
+                <li>A hands-on prompt challenge (Gandalf) to show how prompts can be attacked and defended.</li>
+              </ul>
+              <span className="club-link">Read the club’s recap on LinkedIn ↗</span>
+            </div>
+          </a>
+        </div>
+
+        <div className="club-reels">
+          <figure>
+            <video src="/evidence/club-welcome-party.mp4" poster="/evidence/club-welcome-party.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="NTU AI Club welcome party" />
+            <figcaption>Club welcome party</figcaption>
+          </figure>
+          <figure>
+            <video src="/evidence/club-roundtable.mp4" poster="/evidence/club-roundtable.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="NTU AI Club round table with CakeResume" />
+            <figcaption>Industry round table with CakeResume</figcaption>
+          </figure>
+          <p className="muted small club-reels-note">Clips from the club’s Instagram, <a href="https://www.instagram.com/ntuaiclub/" target="_blank" rel="noopener">@ntuaiclub</a>.</p>
+        </div>
+
         <DeckStrip
           title="Leading an NTU AI Club session"
           caption="Introducing the club’s competition team: what it does, how to pick a project, and the entrepreneurship projects members can join."

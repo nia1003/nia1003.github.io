@@ -441,3 +441,31 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
 .thumbs.cert.wide { width: 72px; height: 30px; } .thumbs.cert.wide img { width: 72px; height: 30px; }
 /* 辰宇落雁體 is a thin pen hand; a little larger and a hairline stroke keep it legible */
 .hero-zh { font-size: clamp(3rem, 5.2vw, 4.3rem); letter-spacing: 0.06em; line-height: 1; margin: 0.4rem 0 0.1rem; -webkit-text-stroke: 0.5px currentColor; }
+
+/* NTU AI Club */
+.club { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2.4rem; align-items: start; margin-bottom: 2.2rem; }
+.club-org { font-family: var(--serif, inherit); font-size: 1.45rem; font-weight: 600; margin-bottom: 0.6rem; }
+.club-org span { display: block; font-size: 0.95rem; font-weight: 400; color: var(--muted); margin-top: 0.15rem; }
+.club-roles { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.club-roles li { border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.88rem; background: var(--surface); }
+.club-roles .mono { color: var(--muted); margin-right: 0.35rem; font-size: 0.8rem; }
+.club-did { padding-left: 1.1rem; margin: 0 0 1.2rem; }
+.club-did li { margin-bottom: 0.45rem; }
+.club-cert { display: flex; align-items: center; gap: 1rem; }
+.club-workshop { display: block; color: inherit; text-decoration: none; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+.club-workshop:hover { transform: translateY(-3px); }
+.club-workshop img { width: 100%; display: block; aspect-ratio: 557 / 308; object-fit: cover; }
+.club-workshop-body { padding: 1.1rem 1.3rem 1.3rem; }
+.club-workshop-body h3 { margin: 0.25rem 0 0.5rem; font-size: 1.12rem; line-height: 1.35; }
+.club-workshop-body p, .club-workshop-body li { font-size: 0.93rem; }
+.club-workshop-body ul { padding-left: 1.1rem; margin: 0.4rem 0 0.8rem; }
+.club-workshop-body li { margin-bottom: 0.3rem; }
+.club-link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.club-reels { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.6rem; margin: 0 0 2.6rem; }
+.club-reels figure { margin: 0; width: 220px; }
+.club-reels video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow); display: block; background: #111; }
+.club-reels figcaption { text-align: center; font-size: 0.85rem; color: var(--text-2); margin-top: 0.5rem; }
+.club-reels-note { flex-basis: 100%; text-align: center; margin: 0; }
+@media (max-width: 860px) { .club { grid-template-columns: 1fr; } .club-reels figure { width: 42%; } }
+.club-cert .thumbs.cert.wide, .club-cert .thumbs.cert.wide img { width: 200px; height: 141px; }
+.club-cert { align-items: flex-end; }
