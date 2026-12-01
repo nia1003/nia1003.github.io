@@ -4,7 +4,8 @@ export type EvFigure = { kind: 'figure'; src: string; caption: string; title?: s
 export type EvPhones = { kind: 'phones'; items: { src: string; caption: string }[] }
 export type EvVideo = { kind: 'video'; id: string; caption: string }
 export type EvGallery = { kind: 'gallery'; title?: string; caption?: string; items: { src: string; caption: string }[] }
-export type EvBlock = EvTable | EvFigure | EvPhones | EvVideo | EvGallery
+export type EvDeck = { kind: 'deck'; half?: boolean; title?: string; caption?: string; slides: { src: string; caption: string }[] }
+export type EvBlock = EvTable | EvFigure | EvPhones | EvVideo | EvGallery | EvDeck
 export type Evidence = { question?: EvBlock[]; method?: EvBlock[]; results?: EvBlock[] }
 
 export const EVIDENCE: Record<string, Evidence> = {
@@ -320,42 +321,20 @@ export const EVIDENCE: Record<string, Evidence> = {
     ],
     method: [
       {
-        kind: 'figure',
+        kind: 'deck',
         half: true,
-        src: '/evidence/ipb-features.jpg',
-        title: 'Three parts',
-        caption: '1. Automatic sorting and dispensing. 2. AI voice assistant (chat, dispensing, dose monitoring). 3. MedApp for caregivers (prescriptions, medication status).',
-      },
-      {
-        kind: 'figure',
-        half: true,
-        src: '/evidence/ipb-prototype.jpg',
-        title: 'Working prototype',
-        caption: 'Image recognition plus weight sensing sort each pill; the box dispenses at dose time and the computer records each pickup.',
-      },
-      {
-        kind: 'figure',
-        half: true,
-        src: '/evidence/ipb-box-top.jpg',
-        title: 'Top half: sorting',
-        caption: 'A funnel drops one pill onto a weighing platform; an image model identifies it, and a push motor turns left or right to route it to its storage bin.',
-      },
-      {
-        kind: 'figure',
-        half: true,
-        src: '/evidence/ipb-box-bottom.jpg',
-        title: 'Bottom half: dispensing',
-        caption: 'At dose time a dispensing motor releases the pills into the tray; a second weight sensor checks that they were taken.',
-      },
-      {
-        kind: 'figure',
-        src: '/evidence/ipb-medapp.jpg',
-        title: 'MedApp (my part)',
-        caption: 'Caregiver web app built with React, Express and MongoDB: the current time, active prescriptions, and the medicine names and doses due in each time slot.',
+        title: 'How the pillbox works',
+        caption: 'Five slides from the team’s Coding101 deck: the three parts, the prototype, both halves of the box, and MedApp.',
+        slides: [
+          { src: '/evidence/ipb-features.jpg', caption: 'Three parts: automatic sorting and dispensing; an AI voice assistant; MedApp for caregivers.' },
+          { src: '/evidence/ipb-prototype.jpg', caption: 'Working prototype: image recognition and weight sensing sort each pill; the box dispenses on a computer command and logs each dose.' },
+          { src: '/evidence/ipb-box-top.jpg', caption: 'Top half: a funnel drops one pill onto a weighing platform; an image model identifies it and a push motor routes it to its bin.' },
+          { src: '/evidence/ipb-box-bottom.jpg', caption: 'Bottom half: at dose time a dispensing motor releases the pills; a weight sensor in the tray records each dose taken.' },
+          { src: '/evidence/ipb-medapp.jpg', caption: 'MedApp (my part), built with React, Express and MongoDB: current time, active prescriptions, and the medicines and doses due in each time slot.' },
+        ],
       },
     ],
     results: [
-      { kind: 'video', id: 'XBxOqpzMrxI', caption: 'Demo: sorting, dispensing, voice reminders and the caregiver app.' },
       {
         kind: 'figure',
         half: true,
@@ -399,48 +378,43 @@ export const EVIDENCE: Record<string, Evidence> = {
   clinai: {
     question: [
       {
-        kind: 'gallery',
+        kind: 'deck',
+        half: true,
         title: 'The gap ClinAI addresses',
-        caption: 'From the team’s final pitch: over 70% of people aged 45+ show an abnormal result in a health check each year; only 27% use government preventive care and hear their report explained; a doctor has about 7 minutes per patient, too little for a personal improvement plan.',
-        items: [
-          { src: '/evidence/clin-stat-abnormal.jpg', caption: '70%+ of 45+ have abnormal results' },
-          { src: '/evidence/clin-stat-preventive.jpg', caption: 'Only 27% get their report explained' },
-          { src: '/evidence/clin-stat-7min.jpg', caption: '~7 minutes per consultation' },
+        caption: 'Three slides from the team’s final pitch on why screening results go unused.',
+        slides: [
+          { src: '/evidence/clin-stat-abnormal.jpg', caption: 'Over 70% of adults aged 45+ show an abnormal result in a health check each year.' },
+          { src: '/evidence/clin-stat-preventive.jpg', caption: 'Only 27% use government preventive care and have their report explained.' },
+          { src: '/evidence/clin-stat-7min.jpg', caption: 'A doctor has about 7 minutes per patient: too little to plan personal improvements.' },
         ],
       },
     ],
     method: [
       {
-        kind: 'figure',
-        src: '/evidence/clin-flow.jpg',
-        title: 'Conversation flow',
-        caption: 'A chatbot built on the Breeze-7B language model: the user’s question and documents (screening report, prescription) are parsed for keywords, combined with a user database and a health-knowledge database, and answered with personalised suggestions.',
-      },
-      {
-        kind: 'gallery',
-        title: 'App design',
-        items: [
-          { src: '/evidence/clin-app-qa.jpg', caption: 'Ask a health question, get an instant answer' },
-          { src: '/evidence/clin-app-plan.jpg', caption: 'Personal health plan from prescription details' },
-          { src: '/evidence/clin-app-report.jpg', caption: 'Explaining a complex screening report, with follow-up' },
+        kind: 'deck',
+        half: true,
+        title: 'Product design',
+        caption: 'The chatbot flow on Breeze-7B and the three main app screens.',
+        slides: [
+          { src: '/evidence/clin-flow.jpg', caption: 'Flow: the user’s question and documents (screening report, prescription) are parsed for keywords, combined with a user database and a health-knowledge database, and answered by the Breeze-7B language model.' },
+          { src: '/evidence/clin-app-qa.jpg', caption: 'Health questions answered instantly.' },
+          { src: '/evidence/clin-app-plan.jpg', caption: 'A personal health plan from prescription details after a visit.' },
+          { src: '/evidence/clin-app-report.jpg', caption: 'A complex screening report explained, with ongoing follow-up.' },
         ],
       },
     ],
     results: [
       {
-        kind: 'figure',
+        kind: 'deck',
         half: true,
-        src: '/evidence/clin-mvp.jpg',
-        title: 'MVP feedback',
-        caption: 'Test users aged 48 and 51 found the analysis personal and the questions helpful, and said the chatbot’s suggestions lowered the barrier to a healthier routine.',
-      },
-      {
-        kind: 'figure',
-        half: true,
-        src: '/evidence/clin-validation.jpg',
-        title: 'Business-model validation',
-        caption: 'Interview quotes: an HR lead at a foreign bank sees employee health as the basis of sustained productivity; a hospital screening doctor needs to answer patients’ questions within limited consultation time.',
+        title: 'Validation',
+        caption: 'MVP feedback from test users and interviews that shaped the business model.',
+        slides: [
+          { src: '/evidence/clin-mvp.jpg', caption: 'MVP feedback: test users aged 48 and 51 found the analysis personal and the questions helpful, and said the chatbot made healthy living feel easier.' },
+          { src: '/evidence/clin-validation.jpg', caption: 'Interview quotes: an HR lead at a foreign bank sees employee health as the basis of sustained productivity; a hospital screening doctor needs to answer patients’ questions within limited consultation time.' },
+        ],
       },
     ],
   },
+
 }

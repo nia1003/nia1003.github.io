@@ -312,3 +312,45 @@ dl.skills dd { margin: 0.2rem 0 0; font-size: 0.92rem; }
 .ev-gallery-row a { display: block; text-decoration: none; color: var(--text-2); font-size: 0.82rem; cursor: zoom-in; }
 .ev-gallery-row img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; margin-bottom: 0.4rem; }
 @media (max-width: 760px) { .ev-gallery-row { grid-template-columns: 1fr; } }
+
+/* slide decks: card that opens a floating viewer */
+.ev-grid > .ev-deck.half { grid-column: auto; }
+@media (max-width: 760px) { .ev-grid > .ev-deck.half { grid-column: 1 / -1; } }
+.deck-card { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 1fr; gap: 0.8rem; width: 100%; }
+.deck-stack { position: relative; display: block; border-radius: 14px; }
+.deck-stack::before, .deck-stack::after { content: ''; position: absolute; inset: 0; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); z-index: -1; }
+.deck-stack::before { transform: translate(8px, 8px); opacity: .7; }
+.deck-stack::after { transform: translate(16px, 16px); opacity: .4; z-index: -2; }
+.deck-stack img { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--line); transition: transform .2s ease, box-shadow .2s ease; }
+.deck-card:hover .deck-stack img { transform: translateY(-3px); box-shadow: var(--shadow); }
+.deck-badge { position: absolute; right: 10px; bottom: 10px; font-size: 0.75rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: rgba(20, 24, 48, .78); color: #fff; }
+.deck-text { display: block; padding-top: 0.6rem; }
+.deck-cap { display: block; font-size: 0.88rem; color: var(--text-2); }
+.deck-open { display: inline-block; margin-top: 0.4rem; font-size: 0.85rem; color: var(--accent); }
+.zoom-img { all: unset; display: block; cursor: zoom-in; width: 100%; }
+.zoom-img img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+
+.lb { position: fixed; inset: 0; z-index: 100; background: rgba(10, 12, 28, .82); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 3.5rem 4.5rem; animation: lbIn .18s ease; }
+@keyframes lbIn { from { opacity: 0 } to { opacity: 1 } }
+.lb-inner { max-width: min(1200px, 100%); max-height: 100%; display: flex; flex-direction: column; align-items: center; }
+.lb-inner img { max-width: 100%; max-height: calc(100vh - 11rem); object-fit: contain; border-radius: 10px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.lb-bar { margin-top: 0.9rem; color: #e9ebf7; font-size: 0.92rem; max-width: 900px; text-align: center; line-height: 1.5; }
+.lb-count { display: inline-block; margin-right: 0.7rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: rgba(255,255,255,.15); font-size: 0.78rem; }
+.lb-nav, .lb-close { all: unset; position: absolute; cursor: pointer; color: #fff; display: grid; place-items: center; border-radius: 999px; background: rgba(255,255,255,.12); transition: background .2s; }
+.lb-nav:hover, .lb-close:hover { background: rgba(255,255,255,.25); }
+.lb-nav { top: 50%; transform: translateY(-50%); width: 3rem; height: 3rem; font-size: 2rem; line-height: 1; }
+.lb-nav.prev { left: 1rem; }
+.lb-nav.next { right: 1rem; }
+.lb-close { top: 1rem; right: 1rem; width: 2.4rem; height: 2.4rem; font-size: 1.5rem; }
+@media (max-width: 760px) { .lb { padding: 3.5rem 0.6rem 4.5rem; } .lb-nav { top: auto; bottom: 1rem; transform: none; } }
+
+/* demo video in the project header, with our English subtitles */
+.demo-video { margin: 0; }
+.demo-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; box-shadow: var(--shadow); }
+.demo-frame > div, .demo-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.demo-subs { margin-top: 0.7rem; min-height: 3.6rem; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-align: center; }
+.demo-line { font-size: 0.98rem; line-height: 1.45; color: var(--text); background: var(--pink-soft); padding: 0.35rem 0.8rem; border-radius: 10px; }
+.demo-line.idle { color: var(--muted); background: transparent; font-size: 0.85rem; }
+.demo-cc { all: unset; cursor: pointer; font-size: 0.75rem; color: var(--muted); text-decoration: underline; }
+.detail-head:has(.demo-video) { grid-template-columns: 1fr 1.1fr; }
+@media (max-width: 860px) { .detail-head:has(.demo-video) { grid-template-columns: 1fr; } }

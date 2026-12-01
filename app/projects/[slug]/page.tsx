@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Mermaid from '@/components/Mermaid'
 import Cover from '@/components/Cover'
+import DemoVideo from '@/components/DemoVideo'
 import { PROJECTS } from '@/lib/content'
 import { EVIDENCE } from '@/lib/evidence'
 import EvidenceBlocks from '@/components/EvidenceBlocks'
@@ -52,7 +53,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
           </div>
-          <Cover p={p} className="detail-cover" />
+          {p.video ? <DemoVideo id={p.video.id} captions={p.video.captions} title={`${p.name} demo`} /> : <Cover p={p} className="detail-cover" />}
         </div>
 
         <section className="block">

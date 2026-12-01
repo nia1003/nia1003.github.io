@@ -1,4 +1,5 @@
 import type { EvBlock } from '@/lib/evidence'
+import Lightbox from './Lightbox'
 
 export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
   if (!blocks?.length) return null
@@ -22,9 +23,15 @@ export default function EvidenceBlocks({ blocks }: { blocks?: EvBlock[] }) {
           return (
             <figure key={i} className={b.half ? 'ev-fig half' : 'ev-fig'}>
               {b.title && <div className="ev-title">{b.title}</div>}
-              <a href={b.src} target="_blank" rel="noopener" title="Open full size"><img src={b.src} alt={b.title ?? b.caption} loading="lazy" /></a>
+              <Lightbox slides={[{ src: b.src, caption: b.title ? `${b.title}. ${b.caption}` : b.caption }]} title={b.title} />
               <figcaption>{b.caption}</figcaption>
             </figure>
+          )
+        if (b.kind === 'deck')
+          return (
+            <div key={i} className={b.half ? 'ev-deck half' : 'ev-deck'}>
+              <Lightbox deck slides={b.slides} title={b.title} caption={b.caption} />
+            </div>
           )
         if (b.kind === 'gallery')
           return (

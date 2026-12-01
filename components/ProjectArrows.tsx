@@ -10,6 +10,7 @@ export default function ProjectArrows({ prev, next }: { prev: P; next: P }) {
   useEffect(() => {
     const go = (s: string) => router.push(`/projects/${s}/`)
     const onKey = (e: KeyboardEvent) => {
+      if (document.body.dataset.lightbox) return
       const t = e.target as HTMLElement
       if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return
       if (e.key === 'ArrowLeft') go(prev.slug)
@@ -18,6 +19,7 @@ export default function ProjectArrows({ prev, next }: { prev: P; next: P }) {
     // large horizontal swipe on touch screens
     let x0 = 0, y0 = 0, scrollable = false
     const onStart = (e: TouchEvent) => {
+      if (document.body.dataset.lightbox) { scrollable = true; return }
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY
       scrollable = !!(e.target as HTMLElement).closest('.ev-scroll, .diagram-box')
     }

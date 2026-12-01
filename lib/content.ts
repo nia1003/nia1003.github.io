@@ -23,6 +23,7 @@ export type Project = {
   myPart: string[]
   stack: string[]
   links: { label: string; href: string }[]
+  video?: { id: string; captions?: string }
 }
 
 export const PROFILE = {
@@ -316,6 +317,7 @@ const ALL: Project[] = [
     org: 'Coding101 · Silver Medal and Popularity Award',
     period: 'Jan 2024 – Mar 2024',
     role: 'Team lead (team of six)',
+    video: { id: 'XBxOqpzMrxI', captions: '/evidence/ipb-demo-en.json' },
     cover: '/covers/ipb.jpg',
     tagline:
       'A smart pillbox that sorts and dispenses pills, reminds by voice, and shows caregivers whether each dose was taken.',
