@@ -53,7 +53,7 @@ export default function Home() {
                 <div className="pub-title">
                   {p.href ? <a href={p.href} target="_blank" rel="noopener">{p.title}</a> : p.title}
                 </div>
-                <div className="pub-authors" dangerouslySetInnerHTML={{ __html: p.authors.replace('L.-C. Lee', '<strong>L.-C. Lee</strong>') }} />
+                {p.authors && <div className="pub-authors" dangerouslySetInnerHTML={{ __html: p.authors.replace('L.-C. Lee', '<strong>L.-C. Lee</strong>') }} />}
                 <div className="pub-venue"><em>{p.venue}</em> · {p.note}</div>
                 {(p.href || p.pdf) && (
                   <div className="pub-links">

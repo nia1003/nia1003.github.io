@@ -454,6 +454,22 @@ export const PUBLICATIONS: Publication[] = [
     firstPage: '/evidence/pub-icassp.jpg',
   },
   {
+    title: 'Cost-Aware Dual-Threshold Cascades of Deepfake Video Detectors: Exhaustive Joint-Score Replay Under a False-Acceptance Limit',
+    authors: '',
+    venue: 'Manuscript, 2026',
+    note: 'In preparation',
+    href: '/projects/cascadeguard/',
+    site: 'Project page',
+  },
+  {
+    title: 'Structured Expert Selection in Mixture-of-Experts via Error Propagation Minimization',
+    authors: 'L.-C. Lee, C.-K. Lin, S.-C. Huang, Y.-J. Lee, F. Y.-S. Lin, C.-H. Hsiao',
+    venue: 'Manuscript, 2026',
+    note: 'First author · submitted to ICML 2026, not accepted',
+    href: '/projects/expertpilot/',
+    site: 'Project page',
+  },
+  {
     title: 'Assessing the Necessity and Impact of Localized Traditional Chinese Function Calling Benchmarks',
     authors: 'L.-C. Lee, C.-W. Lin, P.-C. Ho, D.-S. Shiu',
     venue: 'ROCLING 2024',
