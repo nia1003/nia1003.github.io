@@ -237,11 +237,6 @@ const ALL: Project[] = [
     ],
     stack: ['Python', 'NumPy', 'SciPy', 'scikit-learn', 'DeepfakeBench', 'HiGHS (MILP)'],
     links: [{ label: 'Repository', href: 'https://github.com/nia1003/deepfake-cascade-fusion' }],
-    paper: {
-      title: 'Cost-Aware Dual-Threshold Cascades of Deepfake Video Detectors: Exhaustive Joint-Score Replay Under a False-Acceptance Limit',
-      status: 'Manuscript, 2026 · in preparation',
-      pdf: '/papers/cascadeguard-manuscript.pdf',
-    },
   },
   {
     slug: 'expertpilot',
@@ -292,11 +287,6 @@ const ALL: Project[] = [
     ],
     stack: ['Python', 'PyTorch', 'REINFORCE', 'Dynamic programming'],
     links: [{ label: 'Repository', href: 'https://github.com/nia1003/expertpilot' }],
-    paper: {
-      title: 'Structured Expert Selection in Mixture-of-Experts via Error Propagation Minimization',
-      status: 'First author · submitted to ICML 2026, not accepted',
-      pdf: '/papers/expertpilot-manuscript.pdf',
-    },
   },
   {
     slug: 'taide-case-manager',
