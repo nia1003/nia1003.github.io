@@ -55,6 +55,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <span className="cred-view">View code ↗</span>
               </a>
             )}
+            {p.paper && (
+              <a className="code-card" href={p.paper.pdf} target="_blank" rel="noopener">
+                <svg className="code-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 0h5.5L14 4.5V15a1 1 0 01-1 1H4a1 1 0 01-1-1V1a1 1 0 011-1zm5 1.5V5h3.5L9 1.5zM5 8h6v1H5V8zm0 2.5h6v1H5v-1zm0 2.5h4v1H5v-1z"/></svg>
+                <span className="cred-text"><span className="cred-title">{p.paper.title}</span><span className="code-repo">{p.paper.status}</span></span>
+                <span className="cred-view">Read paper ↗</span>
+              </a>
+            )}
             <div className="detail-facts">
               <div><span className="kicker">Period</span>{p.period}</div>
               <div><span className="kicker">Role</span>{p.role}</div>

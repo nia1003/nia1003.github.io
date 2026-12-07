@@ -27,6 +27,7 @@ export type Project = {
   video?: { id: string; captions?: string }
   phones?: { src: string; poster: string; label: string }[]
   hero?: { src: string; poster: string; caption: string }
+  paper?: { title: string; status: string; pdf: string }
 }
 
 export const PROFILE = {
@@ -194,17 +195,22 @@ const ALL: Project[] = [
     cover: '/covers/cascadeguard.jpg',
     tagline:
       'Cost-aware deepfake forensics: run cheap detectors first and forward only uncertain videos, instead of running every detector on every input.',
-    tags: ['Deepfake detection', 'Optimization', 'MILP'],
+    tags: ['Deepfake detection', 'Cascade classifiers', 'Neyman–Pearson'],
     metrics: [
-      { value: '54%', label: 'lower latency than running all detectors (2,676 → 1,234 ms)' },
-      { value: '0.3519 → 0.3354', label: 'FAR + FRR, lower error at the same time' },
+      { value: '54%', label: 'lower latency than MILP-optimal parallel fusion on Celeb-DF v2 (2,676 → 1,234 ms)' },
+      { value: '26%', label: 'of the detector time of three-detector fusion at the same FRR (DFDC, 20 splits)' },
+      { value: '9 / 9', label: 'independence-based designs that broke the FAR limit on their own calibration data' },
+      { value: '5.58M', label: 'candidate cascades scored exactly in under one second' },
     ],
     problem:
-      'No single deepfake detector is reliable across datasets, but running several on every video multiplies cost. How should detectors be ordered, weighted and thresholded so that the system meets an error limit at the lowest latency?',
+      'No single deepfake detector is reliable across datasets, but running several on every video multiplies cost. A dual-threshold cascade stops as soon as one detector is confident. Its thresholds are usually set from each detector\'s own error curve, with the system error computed as if detectors failed independently. Deepfake detectors share training data and backbones, so is that shortcut safe, and how should a cascade be designed under a false-acceptance (FAR) limit?',
     approach: [
-      'Three frozen detectors (Xception, UCF, SBI) evaluated on FaceForensics++, Celeb-DF v2 and DFDC.',
-      'Sequential double-threshold cascade: below L accept as real, above H reject as fake, otherwise pass to the next detector. Order and thresholds are optimized by geometric programming and by an exhaustive histogram-based search.',
-      'Parallel weighted fusion as the baseline, with weights and threshold optimized by MILP (HiGHS) using a MIP start, per-sample Big-M and dominance constraints.',
+      'Three frozen DeepfakeBench detectors (Xception, UCF, SBI), scored on 4,704 DFDC and 518 Celeb-DF v2 videos.',
+      'Cascade design as a Neyman–Pearson problem: minimize false rejections subject to FAR ≤ α and an optional time budget, over 15 detector orders and a threshold lattice.',
+      'Exact joint-score replay: an integer score coding and 3-D prefix sums give the exact errors and stage reach of all 5,583,123 lattice candidates; an independent checker reproduced all 460 main-split evaluations.',
+      'A covariance identity explains the error of the independence estimate, and a minimum-cut bound gives the lowest balanced error any monotone score rule can reach.',
+      'Frozen protocol: code, settings and scores hashed before the held-out half was opened; 20 random splits, a Clopper–Pearson margin and Learn-Then-Test selection for FAR control.',
+      'Parallel weighted fusion as a baseline, also solved as a MILP (HiGHS) with a grid-search warm start, per-video Big-M and dominance constraints.',
     ],
     diagram: `flowchart LR
   V[Video] --> D1[Detector 1]
@@ -217,16 +223,25 @@ const ALL: Project[] = [
   D3 --> O[Real / Fake]`,
     diagramNote: 'Most videos stop at an early stage, so the slowest detector only sees the hard cases.',
     results: [
-      'On Celeb-DF v2 the best cascade reaches FAR + FRR = 0.3354 at 1,234 ms per video, versus 0.3519 at 2,676 ms for MILP-optimal parallel fusion: 54% faster with a lower error.',
-      'Multiplying single-detector curves assumes detectors fail independently; measured per video, 11 of 12 such configurations exceeded their predicted FAR, by up to 8.5×.',
-      'Thresholds tuned on one half of the data often violate the FAR limit on the other half, so held-out results are reported.',
+      'On Celeb-DF v2 the best cascade reached FAR + FRR = 0.3354 at 1,234 ms per video, versus 0.3519 at 2,676 ms for MILP-optimal parallel fusion: 54% faster with a lower error.',
+      'Measured per video, 11 of 12 cascade configurations exceeded the FAR predicted from single-detector curves, by up to 8.5×.',
+      'Composing per-detector rates under independence understated FAR: all 9 independence-based designs exceeded the limit on their own calibration data (by 1.7–15.7 points), and on held-out DFDC in 20 of 20 splits.',
+      'With a Clopper–Pearson margin, the cascade matched weighted three-detector fusion on DFDC (mean held-out FRR 61.8% for both) at 26% of the logged detector time and 45% of the single-protocol GPU forward time.',
+      'Without a margin, every tuned method often exceeded the FAR limit on held-out data; Learn-Then-Test selection cut the cascade\'s exceedances from 54 to 18 of 180 split–limit pairs, at some cost in FRR.',
+      'The geometric program of the original dual-threshold design was infeasible or chose a single detector for these detectors.',
+      'On DFDC, most of the remaining error is score overlap that no monotone combination of the three detectors can remove (held-out HTER 30.1% vs. a bound of 25.0%).',
     ],
     myPart: [
       'Led the team and the cascade design.',
       'Optimized cascade order and dual thresholds; used coarse-to-fine grid search and MILP for parallel fusion.',
     ],
-    stack: ['Python', 'PyTorch', 'HiGHS (MILP)', 'Geometric programming', 'NumPy'],
+    stack: ['Python', 'NumPy', 'SciPy', 'scikit-learn', 'DeepfakeBench', 'HiGHS (MILP)'],
     links: [{ label: 'Repository', href: 'https://github.com/nia1003/deepfake-cascade-fusion' }],
+    paper: {
+      title: 'Cost-Aware Dual-Threshold Cascades of Deepfake Video Detectors: Exhaustive Joint-Score Replay Under a False-Acceptance Limit',
+      status: 'Manuscript, 2026 · in preparation',
+      pdf: '/papers/cascadeguard-manuscript.pdf',
+    },
   },
   {
     slug: 'expertpilot',
@@ -268,6 +283,8 @@ const ALL: Project[] = [
       'More experts are not always better: expert C alone had EER 0.0253, but A + B + C rose to 0.0641, because errors propagate along the chain.',
       'Budget has diminishing returns: from 1.1 to 2.5 units the number of feasible combinations grew from 3 to 15 while the best AUC barely moved.',
       'The learned router reached 98.9–99.1% accuracy where a fixed expert order reached 38.8–71.6%.',
+      'A grid search over the two penalty weights found the best setting at λ_ep = 0.6 and λ_first = 0.5; performance changed smoothly around it.',
+      'A budget sweep showed a sharp feasibility boundary at 1.0983 time units: above it AUC saturates near 0.9958, while accuracy keeps rising to 0.8948 at 1.9635 units.',
     ],
     myPart: [
       'Developed the RL router and the error-propagation objective.',
@@ -275,6 +292,11 @@ const ALL: Project[] = [
     ],
     stack: ['Python', 'PyTorch', 'REINFORCE', 'Dynamic programming'],
     links: [{ label: 'Repository', href: 'https://github.com/nia1003/expertpilot' }],
+    paper: {
+      title: 'Structured Expert Selection in Mixture-of-Experts via Error Propagation Minimization',
+      status: 'First author · submitted to ICML 2026, not accepted',
+      pdf: '/papers/expertpilot-manuscript.pdf',
+    },
   },
   {
     slug: 'taide-case-manager',
@@ -452,22 +474,6 @@ export const PUBLICATIONS: Publication[] = [
     pdf: 'https://arxiv.org/pdf/2609.32504',
     site: 'arXiv',
     firstPage: '/evidence/pub-icassp.jpg',
-  },
-  {
-    title: 'Cost-Aware Dual-Threshold Cascades of Deepfake Video Detectors: Exhaustive Joint-Score Replay Under a False-Acceptance Limit',
-    authors: '',
-    venue: 'Manuscript, 2026',
-    note: 'In preparation',
-    href: '/projects/cascadeguard/',
-    site: 'Project page',
-  },
-  {
-    title: 'Structured Expert Selection in Mixture-of-Experts via Error Propagation Minimization',
-    authors: 'L.-C. Lee, C.-K. Lin, S.-C. Huang, Y.-J. Lee, F. Y.-S. Lin, C.-H. Hsiao',
-    venue: 'Manuscript, 2026',
-    note: 'First author · submitted to ICML 2026, not accepted',
-    href: '/projects/expertpilot/',
-    site: 'Project page',
   },
   {
     title: 'Assessing the Necessity and Impact of Localized Traditional Chinese Function Calling Benchmarks',
